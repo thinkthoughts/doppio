@@ -1,0 +1,32 @@
+checker/start-tests/all.sh: line 17:  5209 Killed                  python3 -I -B "$here/run.py" --bin "$1" --tools "$2" --exports "$3" --out "$4/$g" --groups "$g" --seed "${SEED:-1}" ${5:+--ref "$5"} > "$4/$g.log" 2>&1
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/claude/scratch-doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of .lake/packages/con-leche/tests/e2e
+start-tests: answers    683 runs, status 0 in 380, 1 in 258, 2 in 45: ok
+start-tests: PASS, 683 runs, 0 failures, 41 s
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/claude/scratch-doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of .lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 56, 1 in 13, 125 in 6219, 3 in 11: ok
+start-tests: PASS, 6299 runs, 0 failures, 44 s
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/claude/scratch-doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of .lake/packages/con-leche/tests/e2e
+start-tests: replace    170 runs, status 0 in 151, 1 in 19: ok
+start-tests: errors      46 runs, status 0 in 8, 125 in 38: ok
+start-tests: sizes        7 runs, status -1 in 2, 0 in 1, 125 in 3, 3 in 1: 3 FAILED
+FAILED sizes: more than one read can give (2 GiB less 4096), accepted: status -1, wanted {0}; violations 1
+FAILED sizes: more than one read can give (2 GiB less 4096), accepted: read 0 of 2147495993 bytes
+FAILED sizes: the same with a broken end: status -1, wanted {1, 2, 3}; violations 0
+start-tests: FAILED, 223 runs, 3 failures, 39 s
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/claude/scratch-doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of .lake/packages/con-leche/tests/e2e
+start-tests: short      244 runs, status 0 in 88, 1 in 88, 2 in 68: ok
+start-tests: filter       4 runs, status 0 in 2, 1 in 2: ok
+start-tests: PASS, 248 runs, 0 failures, 28 s
+all: FAILED
+
+real	0m43.914s
+user	0m24.308s
+sys	0m53.730s

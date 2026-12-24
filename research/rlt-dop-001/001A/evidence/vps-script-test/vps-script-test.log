@@ -1,0 +1,41 @@
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705, 2 threads
+memory available 6 GiB, swap free 0 GiB, disk free 42 GiB in /home/rltuser (this run needs about 9, reserve 20)
+preflight: ok
+A1	PASS	file, check.conf and theorem text agree
+binutils 2.41: download and build
+GNU assembler (GNU Binutils) 2.41
+GNU ld (GNU Binutils) 2.41
+Ubuntu LLVM version 14.0.6
+Python 3.10.20
+M1	/home/rltuser/acc/tmp/tmp.aKM6XsqMgr/a	rltuser	LC_ALL=C.UTF-8	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M2	/home/rltuser/acc/tmp/tmp.aKM6XsqMgr/another/much longer/path	rltuser	LC_ALL=C.UTF-8	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M3	/home/rltuser/acc/tmp/tmp.aKM6XsqMgr/c	rltuser	LC_ALL=C TZ=Asia/Tokyo	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M4	/home/rltuser/acc/tmp/tmp.aKM6XsqMgr/d	rltuser	LC_ALL=POSIX HOME=/nonexistent	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M5	/home/rltuser/acc/tmp/tmp.aKM6XsqMgr/e	rltuser	LC_ALL=C.UTF-8 TZ=America/Denver	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+rebuild-matrix: PASS
+A2	PASS	byte-identical with binutils 2.41
+A3-this-host	PASS	5 rebuilds, one digest
+B03	INFO	system 2.42: identical
+Lean 4.37.0: download; con-leche: build (about 10 minutes on 2 threads)
+con-leche executable 0ff311dafa24cf878936db13522187dbd97c9bad90a9649bcc91badf4a30d61e
+A6a	PASS	135 accepted, 95 rejected, 8 declined, 0 failures
+A6b	PASS	frozen controls and arena, sealed inputs
+A6c	PASS	6 of 6 groups passed
+A6e	PASS	planted: 119 of 119 as required
+A6d	NOT_RUN	needs --forms and PYTHON312
+A6f	OUTSTANDING	byte layer needs the full build
+A4	OUTSTANDING	proof replay needs the larger host
+A5	OUTSTANDING	Lean kernel on the export needs the larger host
+A7	OUTSTANDING	Mathlib export is not made here
+UPSTREAM	PASS	scratch clone unchanged
+
+001A is not accepted by this run: A4 and A5 stay outstanding.
+evidence: /home/rltuser/acc/rlt-dop-001a-evidence.tar.gz
+manifest SHA-256: 8b4218b077751d9228b00c8123d95ba432ca0217acece8da2e343b5740cb8bc5
+archive  SHA-256: 4553d40d5f5cac718f39d8693e5e17cd95d4842011fdef294a62c7e3158da4d7
+Copy the archive and note both digests. The work folder (13G) can then be removed by hand.
+
+real	25m37.411s
+user	21m20.276s
+sys	3m3.234s
+script exit 0

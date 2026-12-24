@@ -1,0 +1,6 @@
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/claude/scratch-doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 1 jobs, seed 1, 683 exports of .lake/packages/con-leche/tests/e2e
+start-tests: kinds      146 runs, status 0 in 34, 1 in 60, 125 in 28, 2 in 24: ok
+start-tests: entry      173 runs, status 0 in 171, 125 in 2: ok
+start-tests: PASS, 319 runs, 0 failures, 21 s

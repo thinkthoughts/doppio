@@ -1,0 +1,14 @@
+A1	PASS	file, check.conf and theorem text agree
+A2	PASS	byte-identical with binutils 2.41
+A3-this-host	PASS	5 rebuilds, one digest
+B03	INFO	system 2.42: identical
+A6a	PASS	135 accepted, 95 rejected, 8 declined, 0 failures
+A6b	PASS	frozen controls and arena, sealed inputs
+A6c	PASS	6 of 6 groups passed
+A6e	PASS	planted: 119 of 119 as required
+A6d	NOT_RUN	needs --forms and PYTHON312
+A6f	OUTSTANDING	byte layer needs the full build
+A4	OUTSTANDING	proof replay needs the larger host
+A5	OUTSTANDING	Lean kernel on the export needs the larger host
+A7	OUTSTANDING	Mathlib export is not made here
+UPSTREAM	PASS	scratch clone unchanged

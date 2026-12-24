@@ -1,0 +1,4 @@
+# B05: wrong digest in a scratch check.conf
+check: 1 binary: checker/bin/doppio has the sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa, check.conf names bd803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+FAILED (logs: /tmp/tmp.kzQ4fxtL5C/c-out)
+exit 1

@@ -1,0 +1,22 @@
+error: could not lock config file /usr/local/lib/environment-manager/.gitconfig: Permission denied
+error: could not lock config file /usr/local/lib/environment-manager/.gitconfig: Permission denied
+error: could not lock config file /usr/local/lib/environment-manager/.gitconfig: Permission denied
+cp: cannot open '/home/claude/scratch-doppio/.lake/packages/con-leche/.git/objects/pack/pack-255f038fe7bf09004287af6d5defdb63b79ccbd3.promisor' for reading: Permission denied
+cp: cannot open '/home/claude/scratch-doppio/.lake/packages/con-leche/.git/objects/pack/pack-008bf18069ee09d787fbd7a2596bd7b45ccc6507.promisor' for reading: Permission denied
+cp: cannot open '/home/claude/scratch-doppio/.lake/packages/con-leche/.git/objects/pack/pack-20d13071df82631e3e8336bf59f3bb61d661edfe.promisor' for reading: Permission denied
+Traceback (most recent call last):
+  File "/home/claude/scratch-doppio/tools/check-planted/planted.py", line 452, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/scratch-doppio/tools/check-planted/planted.py", line 270, in main
+    subprocess.run(["cp", "-r", "--reflink=auto", pack, top + "/.lake/packages/con-leche"], check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['cp', '-r', '--reflink=auto', '/home/claude/scratch-doppio/.lake/packages/con-leche', '/tmp/pu/planted/.lake/packages/con-leche']' returned non-zero exit status 1.
+
+real	0m1.772s
+user	0m0.082s
+sys	0m0.752s
+exit 1

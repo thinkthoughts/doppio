@@ -1,0 +1,32 @@
+2026-12-24T19:40:34Z
+harness commit 46007764536fc6acdf1d487bdb158fd88151429a
+Linux vm 6.18.44-fc-v5705 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+2
+               total        used        free      shared  buff/cache   available
+Mem:            8023         973        5055          16        2309        7050
+Swap:              0           0           0
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda        252G   31G   43G  42% /
+Python 3.10.20
+Ubuntu LLVM version 14.0.6
+GNU assembler (GNU Binutils for Ubuntu) 2.42
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+git version 2.43.0
+TracerPid:	0
+Seccomp:	0
+Seccomp_filters:	0
+con-leche executable 0ff311dafa24cf878936db13522187dbd97c9bad90a9649bcc91badf4a30d61e

@@ -1,0 +1,9 @@
+forms: Intel(R) Xeon(R) Processor @ 2.10GHz, Linux 6.18.44-fc-v5705, GNU assembler (GNU Binutils) 2.41
+forms: checker/bin/doppio ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+forms_of_binary: .text: 210 instructions
+forms_of_binary: .hand.text: 62416 instructions
+forms_of_binary: 62626 instructions, 171 forms, 87 mnemonics; 69 instructions with an operand relative to rip, in 3 forms
+
+real	9m50.006s
+user	12m50.847s
+sys	6m5.159s

@@ -1,0 +1,5 @@
+M1	/tmp/tmp.lQc1g618vj/a	root	LC_ALL=C.UTF-8	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M2	/tmp/tmp.lQc1g618vj/another/much longer/path	root	LC_ALL=C.UTF-8	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M3	/tmp/tmp.lQc1g618vj/c	root	LC_ALL=C TZ=Asia/Tokyo	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M4	/tmp/tmp.lQc1g618vj/d	root	LC_ALL=POSIX HOME=/nonexistent	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes
+M5	/tmp/tmp.lQc1g618vj/e	rltuser	LC_ALL=C.UTF-8 TZ=America/Denver	exit 0	ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa	identical=yes

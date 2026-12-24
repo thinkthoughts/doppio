@@ -1,0 +1,2 @@
+135 accepted, 95 rejected, 8 declined, 0 failures
+exit 0

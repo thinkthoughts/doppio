@@ -1,0 +1,10 @@
+doppio: 52 as expected, 0 not
+study: 31 as expected, 0 not
+con-leche: 31 as expected, 0 not
+harness: 14 as expected, 0 not
+arena-bad: 98 as expected, 0 not
+arena-good: 140 as expected, 0 not
+hard failures:
+  none
+soft deviations:
+  none

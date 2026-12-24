@@ -1,0 +1,16 @@
+forms: Intel(R) Xeon(R) Processor @ 2.10GHz, Linux 6.18.44-fc-v5705, GNU assembler (GNU Binutils) 2.41
+forms: checker/bin/doppio ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+forms_of_binary: .text: 210 instructions
+forms_of_binary: .hand.text: 62416 instructions
+forms_of_binary: 62626 instructions, 171 forms, 87 mnemonics; 69 instructions with an operand relative to rip, in 3 forms
+170 forms, 3400 cases: 3400 agree, 0 differ, 0 did not run
+controls: 20 of 20 planted differences reported
+PASS
+3500 instructions, 17067 bytes
+decoder test: 3500 instructions, 17067 bytes: 3483 agree, 0 differ, 17 refused
+forms: PASS
+
+real	24m43.640s
+user	21m59.018s
+sys	11m53.651s
+exit 0

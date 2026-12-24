@@ -1,0 +1,3 @@
+build-start: section .hand.rodata: 4442672 bytes, sha256 b0de04f601637b5b3fde56e187867efe757ab1ae11d00232d63f877d941853d6
+build-start: MADE ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa 4997416 /tmp/tmp.6GnWKklpBy/m.elf
+ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa  -

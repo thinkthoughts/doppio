@@ -23,7 +23,7 @@ LEAN_URL=https://releases.lean-lang.org/lean4/v4.37.0/lean-4.37.0-linux.tar.zst
 LEAN_SHA=7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43
 ARENA_URL=https://arena.lean-lang.org/round/2026-12/lean-arena-tests.tar.gz
 ARENA_SHA=9eed60df0425cd93b7b672c507441d21734119e40ea448f524046a93ad7354d2
-NEED_GIB=9
+NEED_GIB=14
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 repo=$(git -C "$here" rev-parse --show-toplevel 2> /dev/null) || { echo "stop: run this from a git checkout"; exit 2; }
 work=$HOME/rlt-dop-001a-$(date +%Y%m%d-%H%M%S) reserve=20 jobs=2 pre=0 forms=0
