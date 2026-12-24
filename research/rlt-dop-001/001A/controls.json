@@ -1,0 +1,795 @@
+{
+ "registered": "2026-12-24",
+ "limits": {
+  "seconds": 120
+ },
+ "controls": [
+  {
+   "id": "P01",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "indexed_vec.ndjson",
+   "sha256": "486498e27b7d6f9c642d7e828a0500a903256ab928ebd63d1db1f6f9b383b24f",
+   "bytes": 17620,
+   "targets": [
+    "Even.four"
+   ],
+   "roster_records": 9,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "P02",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "prop_proj.ndjson",
+   "sha256": "5155d5837a517c6e2b696a0b246ea917098edbb7f5dc471eafe5ea1a8ab89f5f",
+   "bytes": 5715,
+   "targets": [
+    "getBoth"
+   ],
+   "roster_records": 5,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "P03",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "nat_ops.ndjson",
+   "sha256": "d92697d1ff644999af685470166e330eb31c11adcd2b9fa752e69d6a7b1ff603",
+   "bytes": 50687,
+   "targets": [
+    "predBig"
+   ],
+   "roster_records": 33,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "P04",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "std_axioms.ndjson",
+   "sha256": "a9630f002c25eb6fb877eb8b162a1e59c0ce52d4f8b1e612c7f58b024aa09cf8",
+   "bytes": 13416,
+   "targets": [
+    "pickProp"
+   ],
+   "roster_records": 9,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "P05",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "sorry_unused.ndjson",
+   "sha256": "3c27231ea648234412e143e172578031318754150ffa357736b280d64fe7753b",
+   "bytes": 26013,
+   "targets": [
+    "t"
+   ],
+   "roster_records": 15,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "P06",
+   "class": "positive",
+   "source": "con-leche tests/e2e",
+   "file": "final_line_no_newline.ndjson",
+   "sha256": "906d31d28dfabac92f25150a5fe58dbe62c95b0816285feb6a5ba11708034b86",
+   "bytes": 6991,
+   "targets": [
+    "PUnit"
+   ],
+   "roster_records": 3,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": ""
+  },
+  {
+   "id": "N01",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "zero_ctor_false_proof.ndjson",
+   "sha256": "26ccb9b527fb0bbc909b7a16abc43be0f367ff8f8a52ca1fdc459fc65eeb438a",
+   "bytes": 20992,
+   "targets": [
+    "bogus"
+   ],
+   "roster_records": 19,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N02",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "false_redefined.ndjson",
+   "sha256": "3ec5d8263aaf8b9ecdfd0d3786e7d6a0bd7c458a1fa10e8f8880d9cc050cca61",
+   "bytes": 21013,
+   "targets": [
+    "absurd'"
+   ],
+   "roster_records": 19,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N03",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "false_rec_bad.ndjson",
+   "sha256": "c829692b72c68227e68a52e043625637b0359df2c1dfe0e5f0a136a7b384f99c",
+   "bytes": 20864,
+   "targets": [
+    "absurd'"
+   ],
+   "roster_records": 18,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N04",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "empty_redefined.ndjson",
+   "sha256": "68bce29f313a3e01e33bc66f5148d5425b93c25f6bf931a2cc43cd67692c9fe0",
+   "bytes": 20865,
+   "targets": [
+    "absurd'"
+   ],
+   "roster_records": 18,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N05",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "basis_nat_rule_bad.ndjson",
+   "sha256": "59464e558856719877334612a110fba6250fc4b450546e6bc22b6cb1cccf9c49",
+   "bytes": 9141,
+   "targets": [
+    "Nat"
+   ],
+   "roster_records": 6,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N06",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "basis_quot_lift_type_bad.ndjson",
+   "sha256": "13e52385cfef888a0ed44d3f5def65a83f24728f027a855321d8ab5e28b241e8",
+   "bytes": 11798,
+   "targets": [
+    "quotIndIota"
+   ],
+   "roster_records": 8,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N07",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "prelude_bool_redefined.ndjson",
+   "sha256": "b09af1b5313651f9d754bf5e284d5c3f07bb9967c1b08c0b818bd5e7fd55da1d",
+   "bytes": 54718,
+   "targets": [
+    "subEx"
+   ],
+   "roster_records": 35,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N08",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "yolo_decline_vs_accept.ndjson",
+   "sha256": "460cdb6e3b0214b27a59581374a1ef4a20b69891f7c628892ffa472290a1c371",
+   "bytes": 13113,
+   "targets": [
+    "PProd'._model.eta"
+   ],
+   "roster_records": 8,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N09",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "blank_line_mid.ndjson",
+   "sha256": "8c12de616321bab4b0720204cb6c397a1de71023275c0a7d7fa792a20da56025",
+   "bytes": 5716,
+   "targets": [],
+   "roster_records": null,
+   "format": null,
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N10",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "meta_line_absent.ndjson",
+   "sha256": "bbd0e54a41e5abe5077ac8e56297e15dd71236db585b33b531e165a0d9cb5439",
+   "bytes": 5542,
+   "targets": [],
+   "roster_records": null,
+   "format": null,
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "N11",
+   "class": "negative",
+   "source": "con-leche tests/e2e",
+   "file": "meta_line_late.ndjson",
+   "sha256": "83f5dfbd0adcff578b020aedb2c0937ef53c72f5fdb57ded87017b5021935a6b",
+   "bytes": 5888,
+   "targets": [],
+   "roster_records": null,
+   "format": null,
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "U01",
+   "class": "unsupported",
+   "source": "con-leche tests/e2e",
+   "file": "sorry_use.ndjson",
+   "sha256": "0e5a869c9ba74c6dd9863beca478a354933e9b99b4dec5accf40fe50b45fa18f",
+   "bytes": 570808,
+   "targets": [
+    "usesSorry"
+   ],
+   "roster_records": 270,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": ""
+  },
+  {
+   "id": "U02",
+   "class": "unsupported",
+   "source": "con-leche tests/e2e",
+   "file": "sorry_use_midstream.ndjson",
+   "sha256": "0b7c2c28dbfebaf1a8e1225f6646334370885298f1f0876eba7adb11e42ddff4",
+   "bytes": 1351,
+   "targets": [
+    "after"
+   ],
+   "roster_records": 4,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": ""
+  },
+  {
+   "id": "U03",
+   "class": "unsupported",
+   "source": "con-leche tests/e2e",
+   "file": "custom_axiom_declined.ndjson",
+   "sha256": "d1b7b0d6399161372e820697c0ea94127179ae4eaea59bd05676702e393c2808",
+   "bytes": 854,
+   "targets": [
+    "indep"
+   ],
+   "roster_records": 2,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": ""
+  },
+  {
+   "id": "U04",
+   "class": "unsupported",
+   "source": "con-leche tests/e2e",
+   "file": "native_decide_axiom.ndjson",
+   "sha256": "fe04f48eb41fcebbedfc859be4eb9a0bcf98d6b6884d1003c04eed9cc93faec5",
+   "bytes": 117170,
+   "targets": [
+    "nd"
+   ],
+   "roster_records": 56,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": ""
+  },
+  {
+   "id": "U05",
+   "class": "unsupported",
+   "source": "con-leche tests/e2e",
+   "file": "ind_unsafe.ndjson",
+   "sha256": "d6a9713140258cff32bfdb14f368dd8ea13cbd45dc96b7848f3f06f9e7cddafa",
+   "bytes": 5002,
+   "targets": [
+    "Bad.self"
+   ],
+   "roster_records": 3,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": ""
+  },
+  {
+   "id": "P07",
+   "class": "positive",
+   "source": "inputs",
+   "file": "rlt_target.ndjson",
+   "sha256": "f2db4f3b9b9fec803ff938e69e287ae36a093ad7fa5f52c9b08e58028708923d",
+   "bytes": 36487,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 23,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": "added by the addendum"
+  },
+  {
+   "id": "I01",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "empty.ndjson",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "bytes": 0,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 0,
+   "format": null,
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "INCONCLUSIVE"
+   },
+   "note": ""
+  },
+  {
+   "id": "I02",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "header_only.ndjson",
+   "sha256": "9d6b9dd66f209ce5916dffcc810d0d7527bf8def621ef5dc9c5fda5c8e8dd21d",
+   "bytes": 173,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 0,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "INCONCLUSIVE"
+   },
+   "note": ""
+  },
+  {
+   "id": "I03",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "cut_at_record.ndjson",
+   "sha256": "52af86c03ab9c13b1d54733be83e0a24acb60563c75e2650db09d9ade583da99",
+   "bytes": 36414,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 22,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "INCONCLUSIVE"
+   },
+   "note": ""
+  },
+  {
+   "id": "I04",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "cut_in_record.ndjson",
+   "sha256": "6ee199f4af69453d590ab7803f07efabbe9ef592811ffb05493a63eecdfb2e1a",
+   "bytes": 36450,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": null,
+   "format": null,
+   "expect": {
+    "doppio": {
+     "native": 1,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 1,
+     "type": "soft"
+    },
+    "doppio_study": "FAIL"
+   },
+   "note": ""
+  },
+  {
+   "id": "I05",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "misspelt_name.ndjson",
+   "sha256": "9d6b9dd66f209ce5916dffcc810d0d7527bf8def621ef5dc9c5fda5c8e8dd21d",
+   "bytes": 173,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 0,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "INCONCLUSIVE"
+   },
+   "note": "leanexport panics, writes the header alone and exits 0; the bytes equal I02"
+  },
+  {
+   "id": "I06",
+   "class": "completeness",
+   "source": "inputs",
+   "file": "without_bool.ndjson",
+   "sha256": "a7793e148148a3af34d5f3ec6d6ae66fd08988eb2840bc1dabfd8ff51dc90167",
+   "bytes": 50042,
+   "targets": [
+    "predBig"
+   ],
+   "roster_records": 32,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": "nat_ops without its Bool record"
+  },
+  {
+   "id": "I10",
+   "class": "correspondence",
+   "source": "inputs",
+   "file": "weakened.ndjson",
+   "sha256": "c72cc3ded2118b5969c74c2c54b5c9bbb51b763b482170b92d87e7264f4ff6f5",
+   "bytes": 1672,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 2,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 0,
+     "type": "soft"
+    },
+    "con-leche": {
+     "native": 0,
+     "type": "soft"
+    },
+    "doppio_study": "PASS"
+   },
+   "note": "rlt_target now states True: kernel PASS, correspondence UNFAITHFUL"
+  },
+  {
+   "id": "U07",
+   "class": "unsupported",
+   "source": "inputs",
+   "file": "hole.ndjson",
+   "sha256": "10ada11aeccdbdbb554d5f25ff86507bdcf9dea5e90c95298eb7b9f1f56d4616",
+   "bytes": 576537,
+   "targets": [
+    "rlt_target"
+   ],
+   "roster_records": 281,
+   "format": "3.1.0",
+   "expect": {
+    "doppio": {
+     "native": 2,
+     "type": "soft",
+     "never_0": "hard"
+    },
+    "con-leche": {
+     "native": 2,
+     "type": "soft"
+    },
+    "doppio_study": "UNSUPPORTED"
+   },
+   "note": "added by the addendum: rlt_target : 1 + 1 = 3 := sorry"
+  }
+ ]
+}
