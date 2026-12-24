@@ -66,7 +66,6 @@ git config --global user.name rlt; git config --global user.email rlt@localhost;
 gate() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" | tee -a "$ev/gates.tsv"; [ "$2" != DEVIATION ] || bad=1; }
 sum() { sha256sum "$1" | cut -d' ' -f1; }
 fetch() { curl -fsSL --retry 3 -o "$2" "$1" || stop "cannot download $1"; [ "$(sum "$2")" = "$3" ] || stop "$2 has another SHA-256 than registered"; }
-seconds() { awk -v s="$1" 'BEGIN {print systime() - s}' 2> /dev/null || echo "?"; }
 { date -u +%FT%TZ; echo "harness commit $(git -C "$repo" rev-parse HEAD)"; uname -a; cat /etc/os-release; grep -m1 'model name' /proc/cpuinfo; nproc; free -m; df -h "$work"
   python3 --version; llvm-objdump --version | grep -m1 version; as --version | head -1; gcc --version | head -1; git --version; grep -E 'TracerPid|Seccomp' /proc/self/status; } > "$ev/environment.txt" 2>&1
 
