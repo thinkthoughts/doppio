@@ -1,0 +1,108 @@
+built first: Cases.Also Cases.AlsoDef Cases.BadRead Cases.BadUsed Cases.CThm2 Cases.CapData Cases.Capture Cases.DeThm Cases.HDef Cases.HThm Cases.Hidden Cases.KThm Decoy Def
+WRONG good: exit 0, required 0 with ['CHECKED: Good.sound']: CHECKED: everything
+WRONG not-fresh: exit 0, required 2 with ['run this in a fresh clone']: CHECKED: everything
+WRONG build-elsewhere: exit 0, required 2 with ['compiled files or packages are here already']: CHECKED: everything
+WRONG lake-linked: exit 0, required 2 with ['compiled files or packages are here already']: CHECKED: everything
+WRONG build-folder-set: exit 0, required 1 with ['says where compiled files lie']: CHECKED: everything
+WRONG lean-arguments-set: exit 0, required 1 with ['says where compiled files lie or what Lean loads']: CHECKED: everything
+WRONG lakefile-program: exit 0, required 1 with ['a lakefile that is a program']: CHECKED: everything
+WRONG a-tree: exit 0, required 2 with ['with a colon']: CHECKED: everything
+WRONG classical: exit 0, required 0 with ['axioms Classical.choice Quot.sound propext']: CHECKED: everything
+ok    toolchain-set: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+WRONG kernel: exit 0, required 0 with ['8 Lean kernel on the export: exit 0']: CHECKED: everything
+ok    cdpath-set: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+ok    no-slash: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+WRONG other-statement: exit 0, required 1 with ['is not a theorem with the statement']: CHECKED: everything
+ok    out-odd-name: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+ok    out-elsewhere: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+WRONG out-colon: exit 0, required 2 with ['a folder with a colon']: CHECKED: everything
+WRONG no-binary: exit 0, required 2 with ['there is no checker/bin/none']: CHECKED: everything
+WRONG missing: exit 0, required 1 with ['is not a theorem with the statement']: CHECKED: everything
+WRONG no-statement: exit 0, required 2 with ['lacks a line for statement']: CHECKED: everything
+WRONG no-imports: exit 0, required 2 with ['lacks a line for statement-imports']: CHECKED: everything
+WRONG no-sha-in-it: exit 0, required 2 with ['does not hold {sha256}']: CHECKED: everything
+WRONG other-binary: exit 0, required 1 with ['is not a theorem with the statement']: CHECKED: everything
+WRONG wrong-sha: exit 0, required 1 with ['wrong-sha.conf names 0000']: CHECKED: everything
+WRONG hole: exit 0, required 1 with ['2 build: a declaration uses sorry']: CHECKED: everything
+WRONG quiet-hole: exit 0, required 1 with ['rests on the axiom sorryAx']: CHECKED: everything
+WRONG axiom: exit 0, required 1 with ['rests on the axiom Axiom.cheat']: CHECKED: everything
+WRONG no-reads: exit 0, required 2 with ['lacks a line for statement-reads']: CHECKED: everything
+WRONG axiom-unprinted: exit 0, required 1 with ['4 export: the export holds the axiom Print.cheat']: CHECKED: everything
+WRONG many-holes: exit 0, required 1 with ['2 build: a declaration uses sorry']: CHECKED: everything
+WRONG axiom-quote: exit 0, required 1 with ["rests on the axiom cheat'"]: CHECKED: everything
+WRONG coercion: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG native: exit 0, required 1 with ['rests on the axiom', 'native_decide']: CHECKED: everything
+WRONG numeral: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG axiom-alike: exit 0, required 1 with ['4 export: the export holds the axiom «Quot.sound»']: CHECKED: everything
+WRONG axiom-glob: exit 0, required 1 with ['rests on the axiom prope?t']: CHECKED: everything
+WRONG numeral-same: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG read-unnamed: exit 0, required 1 with ['it is read with the module Cases.Hidden']: CHECKED: everything
+WRONG macro: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG data-attribute: exit 0, required 1 with ['hands on more than constants', 'simpExtension']: CHECKED: everything
+WRONG data-option: exit 0, required 1 with ['hands on more than constants', 'regularInitAttr']: CHECKED: everything
+WRONG data-alias: exit 0, required 1 with ['hands on more than constants', 'aliasExtension']: CHECKED: everything
+WRONG data-instance: exit 0, required 1 with ['hands on more than constants', 'instanceExtension']: CHECKED: everything
+WRONG data-char-quote: exit 0, required 1 with ['hands on more than constants', 'macro']: CHECKED: everything
+WRONG data-in-words: exit 0, required 0 with ['1 files of data', 'CHECKED']: CHECKED: everything
+WRONG word-and-example: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG read-as-data: exit 0, required 1 with ['a file of statement-reads sees Cases.Hidden']: CHECKED: everything
+WRONG word-captured: exit 0, required 1 with ['is not a theorem with the statement']: CHECKED: everything
+WRONG hidden-decoy: exit 0, required 1 with ['it is read with the module Decoy']: CHECKED: everything
+WRONG data-captures: exit 0, required 1 with ['a file of statement-reads sees Cases.Capture']: CHECKED: everything
+WRONG decoy-as-data: exit 0, required 1 with ['the module Decoy is the file other/Decoy.lean']: CHECKED: everything
+WRONG hidden-hyphen: exit 0, required 1 with ['it is read with the module Cases.«x-y»']: CHECKED: everything
+WRONG kraken-unnamed: exit 0, required 1 with ['it is read with the module Kr,']: CHECKED: everything
+WRONG other-lean-runs: exit 0, required 1 with ["2 build: the Lean that runs is 'Lean (version 4.38.0-rc1,"]: CHECKED: everything
+WRONG decoy-named: exit 0, required 1 with ['the module Decoy is the file other/Decoy.lean']: CHECKED: everything
+WRONG kraken-held: exit 0, required 0 with ['Kraken is the folder krak', 'CHECKED']: CHECKED: everything
+WRONG kraken-other: exit 0, required 1 with ['the files of krak together do not have the sha256']: CHECKED: everything
+WRONG key-twice: exit 0, required 2 with ['gives statement more than once']: CHECKED: everything
+WRONG other-lean: exit 0, required 1 with ['lean-toolchain does not name']: CHECKED: everything
+WRONG key-unknown: exit 0, required 2 with ['has a line for Also-theorem, which this script does not know']: CHECKED: everything
+ok    locale-latin1: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+ok    git-dir-set: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+WRONG also-no-file-more: exit 0, required 0 with ['axioms Classical.choice Quot.sound propext']: CHECKED: everything
+WRONG read-too-much: exit 0, required 1 with ['names Cases.Hidden, which the statement does not see']: CHECKED: everything
+WRONG comment-in-it: exit 0, required 2 with ['holds a comment']: CHECKED: everything
+WRONG also: exit 0, required 0 with ['the additional theorem Also.sound : Def.About 0x', 'over the same definitions (both theorems)', 'CHECKED: Good.sound, and the additional theorem Also.sound (built']: CHECKED: everything
+WRONG also-other-statement: exit 0, required 1 with ['Also.sound is not a theorem with the statement']: CHECKED: everything
+WRONG also-axiom: exit 0, required 1 with ['AlsoAxiom.sound rests on the axiom AlsoAxiom.cheat']: CHECKED: everything
+WRONG also-main-wrong: exit 0, required 1 with ['Good.sound is not a theorem with the statement']: CHECKED: everything
+WRONG also-no-kernel: exit 0, required 1 with ['5 con-leche REJECTS', '7 doppio REJECTS']: CHECKED: everything
+ok    import-alone: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+WRONG also-unnamed: exit 0, required 1 with ['the additional statement is read with the module Cases.AlsoDef']: CHECKED: everything
+WRONG also-hole: exit 0, required 1 with ['AlsoHole.sound rests on the axiom sorryAx']: CHECKED: everything
+WRONG also-numeral: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG also-read-too-much: exit 0, required 1 with ['also-reads of also-read-too-much.conf names Cases.Hidden, which']: CHECKED: everything
+WRONG also-decoy: exit 0, required 1 with ['the module Decoy is the file other/Decoy.lean']: CHECKED: everything
+WRONG also-read-twice: exit 0, required 1 with ['Def stands in also-reads and in another list']: CHECKED: everything
+WRONG also-data-seen: exit 0, required 1 with ['a file of statement-reads or also-reads sees Cases.Capture']: CHECKED: everything
+WRONG also-other-definition: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG also-main-sees-it: exit 0, required 1 with ['it is read with the module Cases.AlsoDef, which']: CHECKED: everything
+WRONG also-a-definition: exit 0, required 1 with ['4 export: the export does not hold the theorem Good.sound, or not AlsoDefn.sound']: CHECKED: everything
+WRONG other-definition: exit 0, required 1 with ['6 comparison: con-leche does not find']: CHECKED: everything
+WRONG also-by-computation: exit 0, required 1 with ['6 comparison: con-leche does not find', 'AlsoEq.sound is not justified by the solution']: CHECKED: everything
+WRONG no-kernel: exit 0, required 1 with ['5 con-leche REJECTS', '7 doppio REJECTS', '8 the Lean kernel REJECTS']: CHECKED: everything
+WRONG also-no-name: exit 0, required 2 with ['lacks one for also-theorem']: CHECKED: everything
+WRONG also-same: exit 0, required 2 with ['names Good.sound twice']: CHECKED: everything
+WRONG also-comment: exit 0, required 2 with ['holds a comment']: CHECKED: everything
+WRONG also-other-file: exit 0, required 2 with ['does not hold Def.About, which the main statement gives the sha256 of']: CHECKED: everything
+WRONG also-half: exit 0, required 2 with ['lacks one for also-module']: CHECKED: everything
+WRONG other-address: exit 0, required 1 with ['does not name con-leche as']: CHECKED: everything
+WRONG swapped-in-build: exit 0, required 1 with ["7 doppio: checker/bin/doppio-swap <export> --work-gib 14: 'verdict 0'", 'on the disk is not the file of step 1']: CHECKED: everything
+WRONG other-con-leche: exit 0, required 1 with ['does not name con-leche as']: CHECKED: everything
+WRONG stale: exit 0, required 1 with ['2 build: lake build Good failed']: CHECKED: everything
+WRONG rejects: exit 0, required 1 with ['7 doppio REJECTS']: CHECKED: everything
+WRONG silent: exit 0, required 3 with ['exit 0 without the line', 'NOT CONFIRMED']: CHECKED: everything
+WRONG declines: exit 0, required 3 with ['7 doppio did not accept', 'NOT CONFIRMED']: CHECKED: everything
+WRONG parent-killed: exit 0, required 3 with ['exit none', 'NOT CONFIRMED']: CHECKED: everything
+WRONG killed: exit 0, required 3 with ['exit 137', 'NOT CONFIRMED']: CHECKED: everything
+ok    cache-0: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+ok    cache-1: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+ok    cache-2: exit 0, required 0 with ['CHECKED']: CHECKED: everything
+Traceback (most recent call last):
+  File "/home/rltuser/replay-hc/reuse/corrected/tools/check-planted/planted.py", line 464, in <module>
+    main()
+  File "/home/rltuser/replay-hc/reuse/corrected/tools/check-planted/planted.py", line 387, in main
+    sleeper = int(open(top + "/out/sleeper.pid").read())
+FileNotFoundError: [Errno 2] No such file or directory: '/home/rltuser/replay-hc/reuse/corrections/planted-always/out/sleeper.pid'

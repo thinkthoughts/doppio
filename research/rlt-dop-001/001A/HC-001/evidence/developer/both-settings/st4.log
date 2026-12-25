@@ -1,0 +1,5 @@
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 55, 1 in 13, 125 in 6220, 3 in 11: ok
+start-tests: PASS, 6299 runs, 0 failures, 10 s

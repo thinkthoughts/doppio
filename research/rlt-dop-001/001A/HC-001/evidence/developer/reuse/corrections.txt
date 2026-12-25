@@ -1,0 +1,15 @@
+ok        C13-1: {'passed': '0 of 3', 'failures': ["FAILED cmdline: '--work-gib' '60000' '/home/rltuser/replay-hc/reuse/corrections/st1/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st1/00002-g' 
+ok        C13-2: {'passed': '6 of 6', 'failures': []}
+not run   C13-3: needs vm.mmap_rnd_bits 28; the host has 32
+ok        C13-4: {'last': 'start-tests: FAILED, 6299 runs, 18 failures, 9 s', 'failures': 18, 'first': ["FAILED cmdline: '--work-gib' '99' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '--wo
+ok        C13-7: ['6299']
+ok        C13-5: {'refused': 6, 'of': 6}
+ok        C13-6: {'changed': {'fits->either': [56833, 64000, 7168], 'either->refused': [65536, 65536, 1]}, 'band': [56833, 65535]}
+ok        C15-1: old rule at 65536: either
+ok        C15-2: corrected rule at 65536: refused; status 0 is then no outcome (want=125)
+ok        C14-1: {'Cases.BadUsed': ['also-other-definition', 'other-definition']}
+ok        C14-2: {'left': {}, 'built first': ['Cases.Also', 'Cases.AlsoDef', 'Cases.BadRead', 'Cases.BadUsed', 'Cases.CThm2', 'Cases.CapData', 'Cases.Capture', 'Cases.DeThm', 'Cases.HDef', 'Cases.HThm', 'Cases.Hidden', 'Cases.KThm', 'Decoy', 'Def'
+ok        C14-3: [(0, 'planted: 119 of 119 as required'), (0, 'planted: 119 of 119 as required'), (0, 'planted: 119 of 119 as required')]
+ok        C14-4: {'seconds before the first case ended': 3.9}
+ok        C14-5: {'exit': 1, 'WRONG': 90}
+{'ok': 13, 'deviation': 0, 'not run': 1}

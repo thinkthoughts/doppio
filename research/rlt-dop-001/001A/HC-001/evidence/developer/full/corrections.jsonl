@@ -1,0 +1,14 @@
+{"id": "C13-1", "state": "not run", "observed": "needs vm.mmap_rnd_bits 32; the host has 28"}
+{"id": "C13-2", "state": "not run", "observed": "needs vm.mmap_rnd_bits 32; the host has 28"}
+{"id": "C13-3", "state": "ok", "observed": {"passed": "2 of 2", "failures": []}}
+{"id": "C13-4", "state": "ok", "observed": {"last": "start-tests: FAILED, 6299 runs, 18 failures, 8 s", "failures": 18, "first": ["FAILED cmdline: '--work-gib' '99' '/home/rltuser/replay-hc/full/corrections/st3/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '--work-gib' '100' '/home/rltuser/replay-hc/full/corrections/st3/00002-g': status 125, wanted {0, 3}"]}}
+{"id": "C13-7", "state": "ok", "observed": ["6299"]}
+{"id": "C13-5", "state": "ok", "observed": {"refused": 6, "of": 6}}
+{"id": "C13-6", "state": "ok", "observed": {"changed": {"fits->either": [56833, 64000, 7168], "either->refused": [65536, 65536, 1]}, "band": [56833, 65535]}}
+{"id": "C15-1", "state": "ok", "observed": "old rule at 65536: either"}
+{"id": "C15-2", "state": "ok", "observed": "corrected rule at 65536: refused; status 0 is then no outcome (want=125)"}
+{"id": "C14-1", "state": "ok", "observed": {"Cases.BadUsed": ["also-other-definition", "other-definition"]}}
+{"id": "C14-2", "state": "ok", "observed": {"left": {}, "built first": ["Cases.Also", "Cases.AlsoDef", "Cases.BadRead", "Cases.BadUsed", "Cases.CThm2", "Cases.CapData", "Cases.Capture", "Cases.DeThm", "Cases.HDef", "Cases.HThm", "Cases.Hidden", "Cases.KThm", "Decoy", "Def"]}}
+{"id": "C14-3", "state": "ok", "observed": [[0, "planted: 119 of 119 as required"], [0, "planted: 119 of 119 as required"], [0, "planted: 119 of 119 as required"]]}
+{"id": "C14-4", "state": "ok", "observed": {"seconds before the first case ended": 3.8}}
+{"id": "C14-5", "state": "ok", "observed": {"exit": 1, "WRONG": 90}}

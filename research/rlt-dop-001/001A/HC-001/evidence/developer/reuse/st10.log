@@ -1,0 +1,23 @@
+start-tests: no --ref: the answers are not compared with another binary
+start-tests: /home/rltuser/replay-hc/reuse/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/replay-hc/full/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 42, 1 in 13, 125 in 6233, 3 in 11: 18 FAILED
+FAILED cmdline: '--work-gib' '99' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '100' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '100' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '--work-gib' '1000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '1000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '--work-gib' '32000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '32000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '--work-gib' '40000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '40000' '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '99': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '100': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '100': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '1000': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '1000': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '32000': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '32000': the bytes read (0) are not the 1064 bytes given
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '40000': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/replay-hc/reuse/corrections/st10/00002-g' '--work-gib' '40000': the bytes read (0) are not the 1064 bytes given
+start-tests: FAILED, 6299 runs, 18 failures, 9 s

@@ -1,0 +1,5 @@
+{"id": "C14-1", "state": "ok", "observed": {"Cases.BadUsed": ["also-other-definition", "other-definition"]}}
+{"id": "C14-2", "state": "ok", "observed": {"left": {}, "built first": ["Cases.Also", "Cases.AlsoDef", "Cases.BadRead", "Cases.BadUsed", "Cases.CThm2", "Cases.CapData", "Cases.Capture", "Cases.DeThm", "Cases.HDef", "Cases.HThm", "Cases.Hidden", "Cases.KThm", "Decoy", "Def"]}}
+{"id": "C14-3", "state": "ok", "observed": [[0, "planted: 119 of 119 as required"], [0, "planted: 119 of 119 as required"], [0, "planted: 119 of 119 as required"]]}
+{"id": "C14-4", "state": "ok", "observed": {"seconds before the first case ended": 4.6}}
+{"id": "C14-5", "state": "ok", "observed": {"exit": 1, "WRONG": 90}}

@@ -1,0 +1,17 @@
+2026-12-25T06:08:25Z
+harness commit 7b40430682f52087c9038dceb5aa701597be6ecf
+reuse /home/rltuser/replay-hc/full
+bits given 32
+Linux 6.18.44-fc-v5705 x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+2
+               total        used        free      shared  buff/cache   available
+Mem:            8023         502        2243          16        5593        7521
+Swap:              0           0           0
+/dev/vda        252G   65G  8.4G  89% /
+Python 3.10.20
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+git version 2.43.0
+/proc/sys/vm/overcommit_memory:0
+/proc/sys/kernel/randomize_va_space:2

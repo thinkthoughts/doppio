@@ -1,0 +1,10 @@
+build-start: the text is not compared with its templates (--layout none)
+build-start: allowed forms: WORK/e/tree/tools/asmread/allowed-instructions.tsv, sha256 cf9263a9bccd8c5069fdbb30437a833ebc37b40df6abafda4509e616f07cceea
+build-start: text: 449 files, MANIFEST sha256 789c9efae30ba1b211caa55e0b8d0ba955e1072d420fd53867bacf7b7f96785b
+build-start: tools: GNU assembler (GNU Binutils) 2.41; GNU ld (GNU Binutils) 2.41; Ubuntu LLVM version 14.0.6
+build-start: made twice: the same bytes
+build-start: section .text: 890 bytes, sha256 fbee52bc63efd9f80be004580b147be9b84518a2acdf545edfc519e1fc03d669
+build-start: section .rodata: 497 bytes, sha256 e55263c2406fd9a3aaf42a6f6ca406f4b5e81185a3e722045922e0f124442f43
+build-start: section .hand.text: 252718 bytes, sha256 8b680550c9d589eb133b154ddd6a2e2d742c92c6982222ba7eb9df5b684d2956
+build-start: section .hand.rodata: 4442672 bytes, sha256 b0de04f601637b5b3fde56e187867efe757ab1ae11d00232d63f877d941853d6
+build-start: MADE ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa 4997416 WORK/e/made.elf

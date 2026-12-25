@@ -1,0 +1,35 @@
+7b40430682f52087c9038dceb5aa701597be6ecf
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705, 2 threads, 7 GiB memory available, 8 GiB disk free (needs 4, reserve 2)
+preflight: ok
+con-leche-identity	OK	0ff311dafa24cf878936db13522187dbd97c9bad90a9649bcc91badf4a30d61e
+corpus	OK	299 inputs, rebuilt with equal bytes
+five rebuilds
+299 inputs, two checkers, one at a time (about 6 minutes)
+measurements (about 3 minutes)
+BUILD           PASS          
+IDENTITY        PASS          
+PROOF           INCONCLUSIVE  no replay evidence: gates A4 and A5 are outstanding
+CORRESPONDENCE  INCONCLUSIVE  the soundness proof is not established; a digest in a source text is no substitute
+AGREEMENT       PASS          
+  arena/accept       140 of 140 as registered  {'AGREE_ACCEPT': 135, 'BOTH_DECLINE': 5}
+  arena/refuse       98 of 98 as registered  {'AGREE_REJECT': 95, 'BOTH_DECLINE': 3}
+  frozen/accept      13 of 13 as registered  {'AGREE_ACCEPT': 13}
+  frozen/refuse      18 of 18 as registered  {'AGREE_REJECT': 12, 'BOTH_DECLINE': 6}
+  mut/refuse         21 of 21 as registered  {'AGREE_REJECT': 21}
+  mut/unspecified    9 of 9 as registered  {'AGREE_ACCEPT': 4, 'AGREE_REJECT': 5}
+exit 3
+results	OK	as registered for a small host, exit 3
+deterministic	OK	two assessments, equal bytes
+controls of the harness (about 1 minute)
+selftest	OK	selftest: 54 of 54 controls as registered
+controls of the corrections (about 7 minutes)
+corrections-apply	OK	both patches, digests as registered
+corrections	OK	{'ok': 13, 'deviation': 0, 'not run': 1}; NOT_RUN ones need another vm.mmap_rnd_bits
+upstream-unchanged	OK	scratch clone
+
+hc_accept: AS REGISTERED
+PROOF and CORRESPONDENCE are INCONCLUSIVE. 001A is not accepted by this run.
+evidence /home/rltuser/replay-hc/reuse/hc-001-evidence.tar.gz
+manifest SHA-256 baf942dabbfa4b6f1c1d909491626223b92d0695dbb5e88b3b54cd8e6c730866 files 38
+archive  SHA-256 a1202be7c5f25671be2cac414a009984c8703b3d41f15bfef0c49b2d7e7ca339
+exit 0

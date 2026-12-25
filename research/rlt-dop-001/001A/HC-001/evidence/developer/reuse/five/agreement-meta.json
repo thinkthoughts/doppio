@@ -1,0 +1,13 @@
+{
+ "corpus_sha256": "bc99fe44a2af56c687575a181ef5f603d6d13f1cbb2c979a044c01a30a0e5e29",
+ "limits": {
+  "doppio_seconds": 300,
+  "con_leche_seconds": 900
+ },
+ "host": [
+  "6.18.44-fc-v5705",
+  "#1 SMP PREEMPT_DYNAMIC @0",
+  "x86_64"
+ ],
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz"
+}

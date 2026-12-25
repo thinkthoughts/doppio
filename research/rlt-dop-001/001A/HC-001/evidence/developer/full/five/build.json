@@ -1,0 +1,179 @@
+{
+ "source_tree": "27886e15384ba58273aaa5070ca623d67ffa9cf2",
+ "committed_binary": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+ "tools": {
+  "as": {
+   "path": "/home/rltuser/replay-hc/full/binutils/bin/as",
+   "present": true,
+   "sha256": "ac9a130fd2e7b8cfb68c9721c59112ad53ffcd046904705faab59428e8e8e882",
+   "version": "GNU assembler (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "ld": {
+   "path": "/home/rltuser/replay-hc/full/binutils/bin/ld",
+   "present": true,
+   "sha256": "3372acc71719a5801fc5b7a560c2c5ecea9e430e3e8e4320527e77fb51a860fe",
+   "version": "GNU ld (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "objcopy": {
+   "path": "/home/rltuser/replay-hc/full/binutils/bin/objcopy",
+   "present": true,
+   "sha256": "72b8036fea649eeb4ac120e932eec5da889259d8b93952a52a2ccc5204e04d27",
+   "version": "GNU objcopy (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "llvm-objdump": {
+   "path": "/home/rltuser/py/llvm-objdump",
+   "present": true,
+   "sha256": "73bc733528e9c93c91872d168870a80d285971ba750b7715a236d600b89f22d0",
+   "version": "Ubuntu LLVM version 14.0.6",
+   "libraries": {
+    "libLLVM-14.so.1": "6bc83e90196ec4fc3149985474f1dc635be125cffbbff87765398130b63f86fb",
+    "libbsd.so.0": "e86cd4f0019f42c2ba5e60602e0edc8694d2948377d98c3654d0f6bddb5254bb",
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libedit.so.2": "195c607216f8581dbf516346ed38f4c73500cac4b84e18eb0a4fd49931e4cd56",
+    "libffi.so.8": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153",
+    "libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+    "libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+    "libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+    "liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+    "libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+    "libmd.so.0": "423e18586b6ea740f4465afd64f7a9a4cb7264ed979c8e7256f9085af5345fef",
+    "libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+    "libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+    "libxml2.so.2": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "libz.so.1": "637db9444a0be5e2c3916b839855fc13e075178734dd3f549d37244203aebd14",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "python3": {
+   "path": "/home/rltuser/py/python3",
+   "present": true,
+   "sha256": "2e66193c1a7b09e0d8fa1b72dcff95132dc0e85ac16c51347dc7d294a63758d9",
+   "version": "Python 3.10.20",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libdl.so.2": "a03f5dd0fc276036fcd3c8f593857efee86d5c134dad1db65c5a95f8fddae719",
+    "libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+    "libpthread.so.0": "2dbaaf1b803c26fb3d9c683a151de943e9a18cdaadc1ccdb8eaa320e4f7c1495",
+    "librt.so.1": "873e6886ec80b27fa32de968c4e0f1a3b9748c6552e36dc689af2ff63c0788bb",
+    "libutil.so.1": "01da5754a57c81b904b63121a2dc6614eac73e77e0ebed6fbc6a2d8439d91e7f",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "bash": {
+   "path": "/usr/local/bin/bash",
+   "present": true,
+   "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+   "version": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "git": {
+   "path": "/usr/bin/git",
+   "present": true,
+   "sha256": "a0a76ac6375e4ae41f4a89e0ee327f9dc25bc1e4d36577eab619975c34118ed2",
+   "version": "git version 2.43.0",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "libz.so.1": "637db9444a0be5e2c3916b839855fc13e075178734dd3f549d37244203aebd14",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  }
+ },
+ "system": {
+  "uname": [
+   "6.18.44-fc-v5705",
+   "#1 SMP PREEMPT_DYNAMIC @0",
+   "x86_64"
+  ],
+  "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+  "libc": "glibc 2.39"
+ },
+ "rows": [
+  {
+   "id": "M1",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M2",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M3",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C",
+    "TZ": "Asia/Tokyo"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M4",
+   "started": true,
+   "environment": {
+    "LC_ALL": "POSIX",
+    "HOME": "/nonexistent"
+   },
+   "umask": 63,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M5",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8",
+    "TZ": "America/Denver"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  }
+ ]
+}

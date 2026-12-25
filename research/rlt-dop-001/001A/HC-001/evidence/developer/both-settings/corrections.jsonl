@@ -1,0 +1,9 @@
+{"id": "C13-1", "state": "ok", "observed": {"passed": "0 of 3", "failures": ["FAILED cmdline: '/home/rltuser/hc/root1/st1/00002-g' '--work-gib' '60000': status 125, wanted {0, 3}", "FAILED cmdline: '/home/rltuser/hc/root1/st1/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}", "FAILED cmdline: '--work-gib' '63000' '/home/rltuser/hc/root1/st2/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '/home/rltuser/hc/root1/st2/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}", "FAILED cmdline: '--work-gib' '60000' '/home/rltuser/hc/root1/st3/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '--work-gib' '63000' '/home/rltuser/hc/root1/st3/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '/home/rltuser/hc/root1/st3/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}"]}}
+{"id": "C13-2", "state": "ok", "observed": {"passed": "6 of 6", "failures": []}}
+{"id": "C13-3", "state": "ok", "observed": {"passed": "2 of 2", "failures": []}}
+{"id": "C13-4", "state": "ok", "observed": {"last": "start-tests: FAILED, 6299 runs, 18 failures, 10 s", "failures": 18, "first": ["FAILED cmdline: '--work-gib' '99' '/home/rltuser/hc/root1/st12/00002-g': status 125, wanted {0, 3}", "FAILED cmdline: '--work-gib' '100' '/home/rltuser/hc/root1/st12/00002-g': status 125, wanted {0, 3}"]}}
+{"id": "C13-7", "state": "ok", "observed": ["6299"]}
+{"id": "C13-5", "state": "ok", "observed": {"refused": 6, "of": 6}}
+{"id": "C13-6", "state": "ok", "observed": {"changed": {"fits->either": [56833, 64000, 7168], "either->refused": [65536, 65536, 1]}, "band": [56833, 65535]}}
+{"id": "C15-1", "state": "ok", "observed": "old rule at 65536: either"}
+{"id": "C15-2", "state": "ok", "observed": "corrected rule at 65536: refused; status 0 is then no outcome (want=125)"}

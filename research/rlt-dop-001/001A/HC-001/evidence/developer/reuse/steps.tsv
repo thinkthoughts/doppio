@@ -1,0 +1,8 @@
+con-leche-identity	OK	0ff311dafa24cf878936db13522187dbd97c9bad90a9649bcc91badf4a30d61e
+corpus	OK	299 inputs, rebuilt with equal bytes
+results	OK	as registered for a small host, exit 3
+deterministic	OK	two assessments, equal bytes
+selftest	OK	selftest: 54 of 54 controls as registered
+corrections-apply	OK	both patches, digests as registered
+corrections	OK	{'ok': 13, 'deviation': 0, 'not run': 1}; NOT_RUN ones need another vm.mmap_rnd_bits
+upstream-unchanged	OK	scratch clone

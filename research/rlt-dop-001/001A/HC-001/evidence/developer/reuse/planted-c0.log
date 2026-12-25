@@ -1,0 +1,121 @@
+built first: Cases.Also Cases.AlsoDef Cases.BadRead Cases.BadUsed Cases.CThm2 Cases.CapData Cases.Capture Cases.DeThm Cases.HDef Cases.HThm Cases.Hidden Cases.KThm Decoy Def
+ok    good: exit 0, required 0 with ['CHECKED: Good.sound']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    not-fresh: exit 2, required 2 with ['run this in a fresh clone']: check: 2 build: compiled files or packages are here already (./.lake ...): run this in a fresh clone, or say --incremental
+ok    build-elsewhere: exit 2, required 2 with ['compiled files or packages are here already']: check: 2 build: compiled files or packages are here already (./compiled/lib/lean/Good.olean ...): run this in a fresh clone, or say --incremental
+ok    lake-linked: exit 2, required 2 with ['compiled files or packages are here already']: check: 2 build: compiled files or packages are here already (./.lake ...): run this in a fresh clone, or say --incremental
+ok    build-folder-set: exit 1, required 1 with ['says where compiled files lie']: check: 2 build: ./lakefile.toml says where compiled files lie or what Lean loads
+ok    lean-arguments-set: exit 1, required 1 with ['says where compiled files lie or what Lean loads']: check: 2 build: ./lakefile.toml says where compiled files lie or what Lean loads
+ok    lakefile-program: exit 1, required 1 with ['a lakefile that is a program']: check: 2 build: ./lakefile.lean: a lakefile that is a program is not taken
+ok    a-tree: exit 2, required 2 with ['with a colon']: check: a folder with a colon or a line end in its name is not taken: /home/rltuser/replay-hc/reuse/corrections/planted-c0-a:tree, /home/rltuser/replay
+ok    out-colon: exit 2, required 2 with ['a folder with a colon']: check: a folder with a colon or a line end in its name is not taken: /home/rltuser/replay-hc/reuse/corrections/planted-c0, /home/rltuser/replay-hc/reu
+ok    other-statement: exit 1, required 1 with ['is not a theorem with the statement']: check: 3 statement: Good.sound is not a theorem with the statement of other-statement.conf: Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e
+ok    other-binary: exit 1, required 1 with ['is not a theorem with the statement']: check: 3 statement: Good.sound is not a theorem with the statement of other-binary.conf: Def.About 0xeda88fd526dfc7fac5f0bbe89ed1a9f0ea8ec991d9ebe8fbc
+ok    no-slash: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    cdpath-set: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    no-binary: exit 2, required 2 with ['there is no checker/bin/none']: check: 1 binary: there is no checker/bin/none
+ok    wrong-sha: exit 1, required 1 with ['wrong-sha.conf names 0000']: check: 1 binary: checker/bin/doppio has the sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa, wrong-sha.conf names 000000000000
+ok    out-odd-name: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    classical: exit 0, required 0 with ['axioms Classical.choice Quot.sound propext']: CHECKED: Good.classical (built from compiled files that were here; axioms Classical.choice Quot.sound propext; its export accepted by con-leche and by
+ok    out-elsewhere: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    no-statement: exit 2, required 2 with ['lacks a line for statement']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/no-statement.conf lacks a line for statement, or the line is not whole
+ok    no-imports: exit 2, required 2 with ['lacks a line for statement-imports']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/no-imports.conf lacks a line for statement-imports
+ok    no-reads: exit 2, required 2 with ['lacks a line for statement-reads']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/no-reads.conf lacks a line for statement-reads
+ok    no-sha-in-it: exit 2, required 2 with ['does not hold {sha256}']: check: the statement of /home/rltuser/replay-hc/reuse/corrections/planted-c0/no-sha-in-it.conf does not hold {sha256}: it is about no file
+ok    toolchain-set: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    kernel: exit 0, required 0 with ['8 Lean kernel on the export: exit 0']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    hole: exit 1, required 1 with ['2 build: a declaration uses sorry']: check: 2 build: a declaration uses sorry
+ok    missing: exit 1, required 1 with ['is not a theorem with the statement']: check: 3 statement: Good.missing is not a theorem with the statement of missing.conf: Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e
+ok    axiom-glob: exit 1, required 1 with ['rests on the axiom prope?t']: check: 3 statement: Glob.sound rests on the axiom prope?t
+ok    quiet-hole: exit 1, required 1 with ['rests on the axiom sorryAx']: check: 3 statement: Quiet.sound rests on the axiom sorryAx
+ok    axiom: exit 1, required 1 with ['rests on the axiom Axiom.cheat']: check: 3 statement: Axiom.sound rests on the axiom Axiom.cheat
+ok    axiom-quote: exit 1, required 1 with ["rests on the axiom cheat'"]: check: 3 statement: Quote.sound rests on the axiom cheat'
+ok    many-holes: exit 1, required 1 with ['2 build: a declaration uses sorry']: check: 2 build: a declaration uses sorry
+ok    native: exit 1, required 1 with ['rests on the axiom', 'native_decide']: check: 3 statement: Native.sound rests on the axiom Native.sound._native.native_decide.ax_1_1
+ok    read-unnamed: exit 1, required 1 with ['it is read with the module Cases.Hidden']: check: 3 statement: it is read with the module Cases.Hidden, which read-unnamed.conf names neither in statement-reads nor in statement-data (all of th
+ok    read-as-data: exit 1, required 1 with ['a file of statement-reads sees Cases.Hidden']: check: 3 statement: a file of statement-reads sees Cases.Hidden, which is listed as data
+ok    coercion: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    numeral: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    numeral-same: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    macro: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    axiom-unprinted: exit 1, required 1 with ['4 export: the export holds the axiom Print.cheat']: check: 4 export: the export holds the axiom Print.cheat
+ok    axiom-alike: exit 1, required 1 with ['4 export: the export holds the axiom «Quot.sound»']: check: 4 export: the export holds the axiom «Quot.sound»
+ok    data-attribute: exit 1, required 1 with ['hands on more than constants', 'simpExtension']: check: 3 statement: a file of statement-data hands on more than constants
+ok    data-alias: exit 1, required 1 with ['hands on more than constants', 'aliasExtension']: check: 3 statement: a file of statement-data hands on more than constants
+ok    data-captures: exit 1, required 1 with ['a file of statement-reads sees Cases.Capture']: check: 3 statement: a file of statement-reads sees Cases.Capture, which is listed as data
+ok    data-char-quote: exit 1, required 1 with ['hands on more than constants', 'macro']: check: 3 statement: a file of statement-data hands on more than constants
+ok    data-instance: exit 1, required 1 with ['hands on more than constants', 'instanceExtension']: check: 3 statement: a file of statement-data hands on more than constants
+ok    data-option: exit 1, required 1 with ['hands on more than constants', 'regularInitAttr']: check: 3 statement: a file of statement-data hands on more than constants
+ok    data-in-words: exit 0, required 0 with ['1 files of data', 'CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    decoy-named: exit 1, required 1 with ['the module Decoy is the file other/Decoy.lean']: check: 3 statement: the module Decoy is the file other/Decoy.lean, which is not where its name says
+ok    hidden-decoy: exit 1, required 1 with ['it is read with the module Decoy']: check: 3 statement: it is read with the module Decoy, which hidden-decoy.conf names neither in statement-reads nor in statement-data (all of them: /ho
+ok    key-unknown: exit 2, required 2 with ['has a line for Also-theorem, which this script does not know']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/key-unknown.conf has a line for Also-theorem, which this script does not know
+ok    word-captured: exit 1, required 1 with ['is not a theorem with the statement']: check: 3 statement: Capw.one is not a theorem with the statement of word-captured.conf: Def.Five 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41
+ok    decoy-as-data: exit 1, required 1 with ['the module Decoy is the file other/Decoy.lean']: check: 3 statement: the module Decoy is the file other/Decoy.lean, which is not where its name says
+ok    key-twice: exit 2, required 2 with ['gives statement more than once']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/key-twice.conf gives statement more than once
+ok    comment-in-it: exit 2, required 2 with ['holds a comment']: check: the statement of /home/rltuser/replay-hc/reuse/corrections/planted-c0/comment-in-it.conf holds a comment
+ok    other-lean-runs: exit 1, required 1 with ["2 build: the Lean that runs is 'Lean (version 4.38.0-rc1,"]: check: 2 build: the Lean that runs is 'Lean (version 4.38.0-rc1, x86_64-unknown-linux-gnu, Release)', other-lean-runs.conf names leanprover/lean4:v4.3
+ok    hidden-hyphen: exit 1, required 1 with ['it is read with the module Cases.«x-y»']: check: 3 statement: it is read with the module Cases.«x-y», which hidden-hyphen.conf names neither in statement-reads nor in statement-data (all of th
+ok    other-lean: exit 1, required 1 with ['lean-toolchain does not name']: check: 2 build: lean-toolchain does not name leanprover/lean4:v4.36.0
+ok    kraken-other: exit 1, required 1 with ['the files of krak together do not have the sha256']: check: 2 build: the files of krak together do not have the sha256 that kraken-other.conf gives for Kraken
+ok    kraken-unnamed: exit 1, required 1 with ['it is read with the module Kr,']: check: 3 statement: it is read with the module Kr, which kraken-unnamed.conf names neither in statement-reads nor in statement-data (all of them: /hom
+ok    read-too-much: exit 1, required 1 with ['names Cases.Hidden, which the statement does not see']: check: 3 statement: read-too-much.conf names Cases.Hidden, which the statement does not see (all that it sees: /home/rltuser/replay-hc/reuse/correctio
+ok    kraken-held: exit 0, required 0 with ['Kraken is the folder krak', 'CHECKED']: CHECKED: KThm.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    also-main-wrong: exit 1, required 1 with ['Good.sound is not a theorem with the statement']: check: 3 statement: Good.sound is not a theorem with the statement of also-main-wrong.conf: Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e
+ok    word-and-example: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    git-dir-set: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    locale-latin1: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    import-alone: exit 0, required 0 with ['CHECKED']: CHECKED: Good.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    also: exit 0, required 0 with ['the additional theorem Also.sound : Def.About 0x', 'over the same definitions (both theorems)', 'CHECKED: Good.sound, and the additional theorem Also.sound (built']: CHECKED: Good.sound, and the additional theorem Also.sound (built from compiled files that were here; axioms none; its export accepted by con-leche an
+ok    also-no-file-more: exit 0, required 0 with ['axioms Classical.choice Quot.sound propext']: CHECKED: Good.sound, and the additional theorem Good.classical (built from compiled files that were here; axioms Classical.choice Quot.sound propext; 
+ok    also-other-statement: exit 1, required 1 with ['Also.sound is not a theorem with the statement']: check: 3 statement: Also.sound is not a theorem with the statement of also-other-statement.conf: Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371
+ok    also-unnamed: exit 1, required 1 with ['the additional statement is read with the module Cases.AlsoDef']: check: 3 statement: the additional statement is read with the module Cases.AlsoDef, which also-unnamed.conf names neither in statement-reads, nor in s
+ok    also-hole: exit 1, required 1 with ['AlsoHole.sound rests on the axiom sorryAx']: check: 3 statement: AlsoHole.sound rests on the axiom sorryAx
+ok    also-axiom: exit 1, required 1 with ['AlsoAxiom.sound rests on the axiom AlsoAxiom.cheat']: check: 3 statement: AlsoAxiom.sound rests on the axiom AlsoAxiom.cheat
+ok    also-read-too-much: exit 1, required 1 with ['also-reads of also-read-too-much.conf names Cases.Hidden, which']: check: 3 statement: also-reads of also-read-too-much.conf names Cases.Hidden, which the additional statement does not see (all that it sees: /home/rlt
+ok    also-main-sees-it: exit 1, required 1 with ['it is read with the module Cases.AlsoDef, which']: check: 3 statement: it is read with the module Cases.AlsoDef, which also-main-sees-it.conf names neither in statement-reads nor in statement-data (all
+ok    also-read-twice: exit 1, required 1 with ['Def stands in also-reads and in another list']: check: 3 statement: Def stands in also-reads and in another list of also-read-twice.conf
+ok    also-decoy: exit 1, required 1 with ['the module Decoy is the file other/Decoy.lean']: check: 3 statement: the module Decoy is the file other/Decoy.lean, which is not where its name says
+ok    also-half: exit 2, required 2 with ['lacks one for also-module']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/also-half.conf has a line for an additional theorem and lacks one for also-module
+ok    also-no-name: exit 2, required 2 with ['lacks one for also-theorem']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/also-no-name.conf has a line for an additional theorem and lacks one for also-theorem
+ok    also-other-file: exit 2, required 2 with ['does not hold Def.About, which the main statement gives the sha256 of']: check: the also-statement of /home/rltuser/replay-hc/reuse/corrections/planted-c0/also-other-file.conf does not hold Def.About, which the main stateme
+ok    also-data-seen: exit 1, required 1 with ['a file of statement-reads or also-reads sees Cases.Capture']: check: 3 statement: a file of statement-reads or also-reads sees Cases.Capture, which is listed as data
+ok    also-same: exit 2, required 2 with ['names Good.sound twice']: check: /home/rltuser/replay-hc/reuse/corrections/planted-c0/also-same.conf names Good.sound twice
+ok    also-comment: exit 2, required 2 with ['holds a comment']: check: the statement of /home/rltuser/replay-hc/reuse/corrections/planted-c0/also-comment.conf holds a comment
+ok    also-numeral: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    stale: exit 1, required 1 with ['2 build: lake build Good failed']: check: 2 build: lake build Good failed
+ok    also-no-kernel: exit 1, required 1 with ['5 con-leche REJECTS', '7 doppio REJECTS']: check: 7 doppio REJECTS the export
+ok    other-con-leche: exit 1, required 1 with ['does not name con-leche as']: check: 2 build: lake-manifest.json does not name con-leche as other-con-leche.conf does (https://github.com/leanprover/con-leche 000000000000000000000
+ok    also-a-definition: exit 1, required 1 with ['4 export: the export does not hold the theorem Good.sound, or not AlsoDefn.sound']: check: 4 export: the export does not hold the theorem Good.sound, or not AlsoDefn.sound
+ok    other-address: exit 1, required 1 with ['does not name con-leche as']: check: 2 build: lake-manifest.json does not name con-leche as other-address.conf does (https://example.org/con-leche e3f386afa3429c9cae6e8f1280710eb23
+ok    other-definition: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    also-by-computation: exit 1, required 1 with ['6 comparison: con-leche does not find', 'AlsoEq.sound is not justified by the solution']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    also-other-definition: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    swapped-in-build: exit 1, required 1 with ["7 doppio: checker/bin/doppio-swap <export> --work-gib 14: 'verdict 0'", 'on the disk is not the file of step 1']: check: 1 binary: checker/bin/doppio-swap on the disk is not the file of step 1 any more
+ok    no-kernel: exit 1, required 1 with ['5 con-leche REJECTS', '7 doppio REJECTS', '8 the Lean kernel REJECTS']: check: 8 the Lean kernel REJECTS the export
+ok    rejects: exit 1, required 1 with ['7 doppio REJECTS']: check: 7 doppio REJECTS the export
+ok    declines: exit 3, required 3 with ['7 doppio did not accept', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    silent: exit 3, required 3 with ['exit 0 without the line', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    killed: exit 3, required 3 with ['exit 137', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    parent-killed: exit 3, required 3 with ['exit none', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    cache-0: exit 0, required 0 with ['CHECKED']: CHECKED: Fresh.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    cache-1: exit 0, required 0 with ['CHECKED']: CHECKED: Fresh.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    cache-2: exit 0, required 0 with ['CHECKED']: CHECKED: Fresh.sound (built from compiled files that were here; axioms none; its export accepted by con-leche and by Doppio)
+ok    stopped: exit 130, required 130 with ['the sleeper ended']: the sleeper ended
+ok    con-leche-fewer: exit 1, required 1 with ['it accepted 1 declarations']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    con-leche-rejects: exit 1, required 1 with ['5 con-leche REJECTS']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    con-leche-aborts: exit 3, required 3 with ['exit 134', 'did not accept', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    con-leche-aborts-both: exit 3, required 3 with ['exit 134', '6 comparison: con-leche does not find', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    con-leche-none: exit 1, required 1 with ['it accepted  declarations']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    con-leche-unjustified: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    also-one-of-two: exit 1, required 1 with ['6 comparison: con-leche does not find']: check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+ok    con-leche-killed: exit 3, required 3 with ['6 comparison: con-leche does not find', 'NOT CONFIRMED']: NOT CONFIRMED: Lean accepts the theorem, and a second checker gave no verdict
+ok    con-leche-lakefile: exit 1, required 1 with ['by another file than its lakefile.toml', 'con-leche-lakefile.toml']: check: 2 build: lake-manifest.json builds a package by another file than its lakefile.toml: «con-leche»: ../../../con-leche-lakefile.toml, lake-manife
+ok    third-package-lakefile: exit 1, required 1 with ['by another file than its lakefile.toml', 'build.toml']: check: 2 build: lake-manifest.json builds a package by another file than its lakefile.toml: Kraken: build.toml, lake-manifest.json
+ok    lakefile-other: exit 1, required 1 with ['the lakefile and lake-manifest.json name different packages']: check: 2 build: the lakefile and lake-manifest.json name different packages
+ok    kraken-link: exit 1, required 1 with ['krak/kraken-link is no plain file that can be read']: check: 2 build: krak/kraken-link is no plain file that can be read: the sum would not hold it
+ok    kraken-unreadable: exit 1, required 1 with ['krak/kraken-unreadable is no plain file that can be read']: check: 2 build: krak/kraken-unreadable is no plain file that can be read: the sum would not hold it
+ok    con-leche-more-unshown: exit 1, required 1 with ['con-leche has changed or added files']: check: 2 build: .lake/packages/con-leche has changed or added files
+ok    con-leche-more-ignored: exit 1, required 1 with ['con-leche has changed or added files']: check: 2 build: .lake/packages/con-leche has changed or added files
+ok    con-leche-more: exit 1, required 1 with ['con-leche has changed or added files']: check: 2 build: .lake/packages/con-leche has changed or added files
+ok    con-leche-changed: exit 1, required 1 with ['con-leche has changed or added files']: check: 2 build: .lake/packages/con-leche has changed or added files
+planted: 119 of 119 as required

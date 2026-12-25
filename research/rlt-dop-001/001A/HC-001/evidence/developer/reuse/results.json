@@ -1,0 +1,1878 @@
+{
+ "registration": "RLT-DOP-001A-HC-001",
+ "categories": {
+  "BUILD": {
+   "result": "PASS",
+   "reasons": []
+  },
+  "IDENTITY": {
+   "result": "PASS",
+   "reasons": []
+  },
+  "PROOF": {
+   "result": "INCONCLUSIVE",
+   "reasons": [
+    "no replay evidence: gates A4 and A5 are outstanding"
+   ]
+  },
+  "CORRESPONDENCE": {
+   "result": "INCONCLUSIVE",
+   "reasons": [
+    "the soundness proof is not established; a digest in a source text is no substitute"
+   ]
+  },
+  "AGREEMENT": {
+   "result": "PASS",
+   "reasons": []
+  }
+ },
+ "exit": 3,
+ "rlt_rv_admitted": false,
+ "independent_acceptance": false,
+ "arena": {
+  "arena/refuse": {
+   "inputs": 98,
+   "as_registered": 98,
+   "classes": {
+    "AGREE_REJECT": 95,
+    "BOTH_DECLINE": 3
+   }
+  },
+  "arena/accept": {
+   "inputs": 140,
+   "as_registered": 140,
+   "classes": {
+    "AGREE_ACCEPT": 135,
+    "BOTH_DECLINE": 5
+   }
+  },
+  "frozen/accept": {
+   "inputs": 13,
+   "as_registered": 13,
+   "classes": {
+    "AGREE_ACCEPT": 13
+   }
+  },
+  "frozen/refuse": {
+   "inputs": 18,
+   "as_registered": 18,
+   "classes": {
+    "AGREE_REJECT": 12,
+    "BOTH_DECLINE": 6
+   }
+  },
+  "mut/refuse": {
+   "inputs": 21,
+   "as_registered": 21,
+   "classes": {
+    "AGREE_REJECT": 21
+   }
+  },
+  "mut/unspecified": {
+   "inputs": 9,
+   "as_registered": 9,
+   "classes": {
+    "AGREE_ACCEPT": 4,
+    "AGREE_REJECT": 5
+   }
+  }
+ },
+ "rows": {
+  "arena:bad/bugs/closure-level-subst": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/const-level-arity": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/constlevels": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/ctor-num-fields": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/eta-ctor-alias": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/inductive-forged-all": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/inductive-split-all": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/k-rec-conv": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/large-elim-param": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/large-elim-prop-bool": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/level-imax-leq": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/level-imax-normalization": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/loose-bvar-value": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nat-log2-not-native-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nat-rec-k-lie": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nat-rec-rules": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nested-name-capture": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nested-rec-hijack": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nested-rec-rule-nfields": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/nested-unused-param": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/open-term-cache-context": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/orphan-rec": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/pi-closure-context": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/proj-non-structure": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/proj-of-imax-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/proj-of-param-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/proj-of-stuck-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/proj-of-subst-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/quot-bad-type": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-k-lie": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-missing-ih": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-of-subst-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-rule-proof-irrel-nested": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-rule-proof-irrel": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-rule-wrong-arg": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/rec-type-proof-irrel": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/str-lit-utf8-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/bugs/unit-rec-rule": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/other/extra-rec": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/other/inductive-undeclared-universe": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/other/nat-lit-add-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/other/orphan-ctor": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/other/proj-of-prop": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/ite-taken-branch-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/loop-unfolded-once-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/proj-applied-struct-arg-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/proj-applied-struct-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/refute-cheap-first": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/refute-cheap-last": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/short-circuit-and-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/perf/unfold-before-literal-bad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/002_badDef": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/009_forallSortBad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/010_nonTypeType": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/011_nonTypeAxiom": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/012_nonPropThm": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/014_selfProof": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/019_tut06_bad01": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/046_inductBadNonSort": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/047_inductBadNonSort2": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:bad/tutorial/048_inductLevelParam": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/049_inductTooFewParams": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/050_inductWrongCtorParams": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/051_inductWrongCtorResParams": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/052_inductWrongCtorResLevel": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/053_inductInIndex": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/054_indNeg": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/056_reduceCtorType.mk": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/057_indNegReducible": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/061_typeWithTooHighTypeField.mk": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/073_BogusRecursor": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/087_projOutOfRange": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/088_projNotStruct": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/090_projProp2": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/092_projProp4": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/093_projProp5": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/094_projProp6": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/096_projIndexData": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/097_projIndexData2": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/100_ruleKbad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/101_ruleKAcc": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/105_proofIrrelevanceBad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/111_indexedUnitEta": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/113_indexedStructEta": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/116_funEtaBad": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/117_reflOccLeft": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/118_reflOccInIndex": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/125_accRecNoEta": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/132_dup_defs": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/133_dup_ind_def": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/134_dup_ctor_def": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/135_dup_rec_def": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/136_misnamed_rec_user": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/137_dup_rec_def2": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/138_dup_ctor_rec": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/139_DupConCon": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "arena:bad/tutorial/140_falseFromUnsafe": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:bad/tutorial/141_falseFromPartial": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/init-prelude": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/bugs/nat-log2-not-native": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/bugs/nat-shift-huge": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/bugs/str-lit-utf8": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/corner-cases/proof-param-ok": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/other/level-index-out-of-order": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/other/nat-lit-add": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/other/nat-lit-ble": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/other/nat-lit-sub": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/other/sparse-name-index": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/perf/app-lam": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/args-before-unfold": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/beta-ladder": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/church-numerals": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/discarded-argument-match": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/discarded-argument": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/folded-constant-first": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/folded-constant-last": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/fueled-chain": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/gf3-matrix-product": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/grind-field-kernel-cancel": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/grind-ring-5": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/identical-nesting": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/irrelevance-before-evaluation": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/irrelevance-refutes": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/ite-taken-branch": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/let-fold": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/let-ladder": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/loop-unfolded-once": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/magma-list-deep-n21": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/magma-list-deep-n36": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/magma-list-pair-n21": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/magma-list-pair-n7": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/proj-app-lazy-delta": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/proj-applied-struct": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/proj-cheap-struct": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/proj-lazy-struct": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/proj-stuck-struct": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/prop-struct-projections": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/repeated-subproblem": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/shared-subterm": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/shift-cascade": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/short-circuit-and": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/unfold-before-literal-fallback": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/unfold-before-literal": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/perf/unroll-versus-evaluate": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/001_basicDef": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/003_arrowType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/004_dependentType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/005_constType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/006_betaReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/007_betaReduction2": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/008_forallSortWhnf": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/013_thmProof": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/015_levelComp1": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/016_levelComp2": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/017_levelComp3": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/018_levelParams": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/020_levelComp4": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/021_levelComp5": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/022_imax1": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/023_imax2": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/024_levelMaxComm": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/025_levelMaxAssoc": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/026_levelMaxIdem": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/027_levelMaxAbsorb": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/028_inferVar": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/029_defEqLambda": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/030_peano1": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/031_peano2": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/032_peano3": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/033_letType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/034_letTypeDep": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/tutorial/035_letRed": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/tutorial/036_empty": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/037_boolType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/038_twoBool": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/039_andType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/040_prodType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/041_pprodType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/042_pUnitType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/043_eqType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/044_natDef": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/045_rbTreeDef": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/055_reduceCtorParam.mk": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/058_predWithTypeField": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/059_typeWithTypeField": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/060_typeWithTypeFieldPoly": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/062_emptyRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/063_boolRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/064_twoBoolRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/065_andRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/066_prodRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/067_pprodRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/068_punitRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/069_eqRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/070_nRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/071_rbTreeRef": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/072_boolPropRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/074_existsRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/075_typeSingletonRecReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/076_sortElimPropRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/077_sortElimProp2Rec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/078_boolRecEqns": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/079_prodRecEqns": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/080_nRecReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/081_listRecReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/082_RBTree.id_spec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/083_And.right": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/084_Prod.snd": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/085_PProd.snd": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/086_PSigma.snd": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/089_projProp1": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/091_projProp3": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/095_projDataIndexRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/098_projRed": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/099_ruleK": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/102_aNatLit": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/103_natLitEq": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/104_proofIrrelevance": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/106_proofIrrelevanceWhnf": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/107_proofIrrelevanceUnderBinder": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "arena:good/tutorial/108_unitEta1": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/109_unitEta2": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/110_unitEta3": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/112_structEta": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/114_funEta": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/115_funEtaDep": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/119_reduceCtorParamRefl.mk": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/120_reduceCtorParamRefl2.mk": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/121_rTreeRec": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/122_rtreeRecReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/123_accRecType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/124_accRecReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/126_quotMkType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/127_quotIndType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/128_quotLiftType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/129_quotSoundType": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/130_quotLiftReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "arena:good/tutorial/131_quotIndReduction": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P01": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P02": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P03": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P04": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P05": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:P06": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:N01": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N02": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N03": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N04": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N05": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N06": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N07": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N08": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N09": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N10": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:N11": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:U01": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "frozen:U02": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "frozen:U03": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "frozen:U04": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "frozen:U05": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "frozen:P07": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I01": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I02": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I03": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I04": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "frozen:I05": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I06": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:I10": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "frozen:U07": {
+   "class": "BOTH_DECLINE",
+   "note": "Doppio 2",
+   "doppio": 2,
+   "con-leche": 2
+  },
+  "mut:X01": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X02": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X03": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X04": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X05": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X06": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X07": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X08": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X09": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X10": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X11": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X13": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X14": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X15": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X16": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X17": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X18": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X19": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X21": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X22": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:X23": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:T01": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "mut:T02": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "mut:T03": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "mut:T04": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:T05": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:T06": {
+   "class": "AGREE_ACCEPT",
+   "note": "",
+   "doppio": 0,
+   "con-leche": 0
+  },
+  "mut:T07": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:T08": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  },
+  "mut:T09": {
+   "class": "AGREE_REJECT",
+   "note": "",
+   "doppio": 1,
+   "con-leche": 1
+  }
+ },
+ "evidence_manifest": "4b234bced3414d82d6457a67b682821c2c33f102a8165c6634c20620a3db2e6f",
+ "replay_archive": null
+}

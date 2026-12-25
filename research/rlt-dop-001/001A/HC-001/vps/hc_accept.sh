@@ -11,7 +11,7 @@
 #   --reserve-gib N   disk to leave free (default 20)
 #
 # It changes no system setting, installs nothing on the system, deletes nothing outside its own temporary folders, and provisions nothing.
-# Exit 0: every step ended as registered for a small host (EXPECTED.md): PROOF and CORRESPONDENCE stay INCONCLUSIVE. 1: a deviation.
+# Exit 0: every step ended as registered for a small host (RUN.md): PROOF and CORRESPONDENCE stay INCONCLUSIVE. 1: a deviation.
 # 2: the host or a download is not as required. An exit 0 is no acceptance: the reviewer accepts.
 set -uo pipefail
 umask 022
@@ -35,7 +35,7 @@ miss=(); for t in git curl python3 gcc g++ make tar xz zstd patch objcopy llvm-o
 [ ${#miss[@]} = 0 ] || stop "missing: ${miss[*]}"
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 10, 7))' || stop "needs Python 3.10.7 or later"
 par=$(realpath -m "$work"); while [ ! -d "$par" ]; do par=$(dirname "$par"); done
-mem=$(awk '/MemAvailable/ {print int($2 / 1048576)}' /proc/meminfo) free=$(df -Pk "$par" | awk 'NR == 2 {print int($4 / 1048576)}') need=14; [ -z "$reuse" ] || need=4
+mem=$(awk '/MemAvailable/ {print int($2 / 1048576)}' /proc/meminfo) free=$(df -Pk "$par" | awk 'NR == 2 {print int($4 / 1048576)}') need=14; [ -z "$reuse" ] || need=6
 echo "host: $(. /etc/os-release; echo "$PRETTY_NAME"), Linux $(uname -r), $(nproc) threads, $mem GiB memory available, $free GiB disk free (needs $need, reserve $reserve)"
 [ "$mem" -ge 7 ] || stop "needs 7 GiB of available memory: con-leche takes 5.7 GiB on one input"
 [ "$free" -ge $((need + reserve)) ] || stop "needs $((need + reserve)) GiB free"
