@@ -1,0 +1,77 @@
+diff --git a/checker/start-tests/run.py b/checker/start-tests/run.py
+index 1e2de02..b1eddce 100755
+--- a/checker/start-tests/run.py
++++ b/checker/start-tests/run.py
+@@ -96,8 +96,10 @@ def fields_of(line):
+ 
+ 
+ def traced(group, case, args, opts=(), want=None, want_read=None, stdin=subprocess.DEVNULL, env=None, cwd=None,
+-           pass_fds=(), judge=True, allow_timeout=False, expect_gib=None, want_err=None, want_path=None, preexec=None):
+-    """One traced run. want: the status, a set of them, or None (any). want_read: the bytes `read` must have given."""
++           pass_fds=(), judge=True, allow_timeout=False, expect_gib=None, want_err=None, want_path=None, preexec=None,
++           want_end=None):
++    """One traced run. want: the status, a set of them, or None (any). want_read: the bytes `read` must have given.
++    want_end: a function of the status and the standard error that says whether they belong together."""
+     cap = new("read.bin")
+     cmd = [TRACE, "--capture", cap, *opts, "--", BIN, *args]
+     problems = []
+@@ -136,6 +138,8 @@ def traced(group, case, args, opts=(), want=None, want_read=None, stdin=subproce
+         got = p.stderr.decode("latin-1")
+         if got != want_err + USAGE:
+             problems.append("said %r, wanted %r" % (got, want_err + USAGE))
++    if want_end is not None and not want_end(status, p.stderr.decode("latin-1")):
++        problems.append("status %d with %r is no outcome allowed here" % (status, p.stderr.decode("latin-1")[:200]))
+     record(group, case, status, f, problems)
+     return status, data, f
+ 
+@@ -535,6 +539,22 @@ def file_arg(args):
+     return None
+ 
+ 
++TOP = 1 << 47            # the end of a process's address space
++# How far below TOP Linux may begin to place mappings: 2^vm.mmap_rnd_bits pages, with at most 32 bits on x86-64, are
++# 16 TiB. One more TiB is for the stack, the gap below it and what is mapped already.
++RANDOM_PLACES = 17 << 40
++
++
++def room(n):
++    """What must happen to two regions of n GiB each: 'fits', 'refused', or 'either', which the random places decide."""
++    return "refused" if 2 * (n << 30) >= TOP else "either" if 2 * (n << 30) > TOP - RANDOM_PLACES else "fits"
++
++
++def either_way(status, said, success):
++    """The outcomes that room 'either' allows: a success, or 'cannot map memory' and nothing else."""
++    return status in success or status == 125 and said == E["no_map"] + USAGE
++
++
+ def g_cmdline(run):
+     rng = random.Random(A.seed * 7919)
+     good, bad = new("g", pick({0}, 1)[0][1]).encode(), new("b", pick({1}, 1)[0][1]).encode()
+@@ -560,7 +580,6 @@ def g_cmdline(run):
+         lines.append((name,) if rng.random() < 0.5 else (W, b"16", name))
+     lines += [(b"n" * k,) for k in (100, 4000, 4096, 100000)]
+     lines += [(W, b"16") * k + (good,) for k in (2, 100, 20000)] + [(good,) + (W, b"16") * 3000 + (b"-",)]
+-    big = 1 << 47
+     # the huge-page advice for the work region is answered without being done: the same run on small pages, which
+     # is much faster on an input this small
+     quick = ["--answer", "28:2:0"]
+@@ -577,14 +596,14 @@ def g_cmdline(run):
+             if file_arg(args) != name:
+                 record("cmdline", case, "-", {}, ["fileArg of the Lean text gives %r" % file_arg(args)])
+             if name in (good, bad):
+-                if 2 * (n << 30) > big - (3 << 40):
+-                    # two regions of n GiB: whether they fit depends on the random places of what is mapped
+-                    traced("cmdline", case, args_, want={0, 3, 1, 125}, want_path=name, judge=False, opts=quick)
+-                elif 2 * (n << 30) >= big:
++                st = {0, 3} if name == good else {1, 3}
++                if room(n) == "refused":
+                     traced("cmdline", case, args_, want=125, want_err=E["no_map"], want_path=name)
++                elif room(n) == "either":
++                    traced("cmdline", case, args_, want_path=name, judge=False, opts=quick,
++                           want_end=lambda status, said, st=st: either_way(status, said, st))
+                 else:
+                     data = open(name, "rb").read()
+-                    st = {0, 3} if name == good else {1, 3}
+                     traced("cmdline", case, args_, want=st, want_read=data, expect_gib=n, want_path=name, judge=False,
+                            opts=quick)
+             else:

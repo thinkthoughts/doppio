@@ -1,0 +1,206 @@
+{
+ "source_tree": "27886e15384ba58273aaa5070ca623d67ffa9cf2",
+ "tools": {
+  "as": {
+   "path": "/home/rltuser/acc/binutils/bin/as",
+   "present": true,
+   "sha256": "a2499d6e789ea92848db78aae27695ecb089c55b74bc0b35f42426a23a62dea6",
+   "version": "GNU assembler (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "ld": {
+   "path": "/home/rltuser/acc/binutils/bin/ld",
+   "present": true,
+   "sha256": "4a2fe1b9966d157bca952c8616a2f29cf6c1fd637cfb48f2a764af3c7853ae12",
+   "version": "GNU ld (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "objcopy": {
+   "path": "/home/rltuser/acc/binutils/bin/objcopy",
+   "present": true,
+   "sha256": "218a10cedc9e5e7439330abd268abee9af279b4b5e957d84507fa57db0aa9ac6",
+   "version": "GNU objcopy (GNU Binutils) 2.41",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "llvm-objdump": {
+   "path": "/usr/bin/llvm-objdump",
+   "present": true,
+   "sha256": "4f98b86448d23bd1f858c50e93fbfc799f1c3640961a95e3b6c89d229a1b91bb",
+   "version": "Ubuntu LLVM version 18.1.3",
+   "libraries": {
+    "libbrotlicommon.so.1": "f8cd338ec62f719333abd5cba29a6e0bdb4597dfdffed000ffb868b47e02f2e9",
+    "libbrotlidec.so.1": "d5060475e7259904af3600d01e809710305b296441815bcaa540119a66530a70",
+    "libbsd.so.0": "e86cd4f0019f42c2ba5e60602e0edc8694d2948377d98c3654d0f6bddb5254bb",
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libcom_err.so.2": "022943b3b11c860b049bce41342f1c2594941b7b401d95dfdf235521099fee08",
+    "libcrypto.so.3": "2785b623b3867b92d9c996b65b475a2e7ea048fd62155b80db5fbc1ead88b05e",
+    "libcurl.so.4": "203ac5f08db2a13e19fb0dad891f36e553590c98684d68eadf0985bdbfd2a939",
+    "libedit.so.2": "195c607216f8581dbf516346ed38f4c73500cac4b84e18eb0a4fd49931e4cd56",
+    "libffi.so.8": "00f593fe192f2851b8ce23b25cec2488d769beb5a8f63e8c9e563071e1075153",
+    "libgcc_s.so.1": "96c052980c61f341ed58c5286b8c4f14d798ddfd83bd72a2e80a4a8262b0a76f",
+    "libgmp.so.10": "0ccdfb6d6f5c039465f6d002cf7e4c072d48ac6a2cffc8dd6c748dec31592804",
+    "libgnutls.so.30": "ddbae2995750875c07bc218d12a062d73f8250678f54dedda7e9be5068781c98",
+    "libgssapi_krb5.so.2": "163f5973df18e1cf4ddfa599ff608b5360b4e0d7306d200fdca4830ca5c48e11",
+    "libhogweed.so.6": "c3c606139d4f7776efa4dbd4a6b62e30c916b07a0cafd8c3ef173d6f093607e3",
+    "libicudata.so.74": "e0d2bcedfdcc59a2e8e1fd6391b3a5b25b23ee9a42141d920feb9dd1d625c3ec",
+    "libicuuc.so.74": "9ccc3a068a5324d6c937f6846dc7d593446eeea73396bfa505e98af0619258d9",
+    "libidn2.so.0": "6e632fd9a3125db60bbc623719bbc17b0470330321c5b1c57f1ff7190e5551ad",
+    "libk5crypto.so.3": "e37a0aebc1202bcee4eb43b4e70e67447b042e1024632f2a2a279c1bc9c7720a",
+    "libkeyutils.so.1": "f48214417757f18793ed6e180cc14ee1d6f04252a518fc7270e8ca1d0b4260fe",
+    "libkrb5.so.3": "b27d3949dd531b72b82b05d5979a85b3ca0442ff18cdde181d4c627b61052678",
+    "libkrb5support.so.0": "04470eb23521c3ed946dcf3e614358ac0ab64b57686a72713158668118624519",
+    "liblber.so.2": "ddf14275b1fb70ba06510094071adcc1462e675f15ae6cdcadbf40c1dabe5a03",
+    "libldap.so.2": "a9829b999c95452eb0a34cc7b5349427b76dbf3e5d5c8672a5ca69e454c1b151",
+    "liblzma.so.5": "26b37d25f7ca2a2d348de8ecabacda12e921cd933b21fa069a179760db77219d",
+    "libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+    "libmd.so.0": "423e18586b6ea740f4465afd64f7a9a4cb7264ed979c8e7256f9085af5345fef",
+    "libnettle.so.8": "a245ed916229583d6fe0b07657b3ed945bc148c28cc08b5266295f620d2b91cc",
+    "libnghttp2.so.14": "b516ac4c9e2d50786518eb03701517e677e577002b2351f3100e77abec32c9a8",
+    "libp11-kit.so.0": "a59efd4792d3343dedea1d26a28f5597abfe3369082deb504c4802a31b014897",
+    "libpsl.so.5": "ae6c5a9aecc249fc66e03c16ec6c4385d09d7e12e0ea7694bb831ab4fee8133c",
+    "libresolv.so.2": "aded3d9bf137deb833fba5213e9fb5febb5e4a8f1f54724e74a1094d30c014a3",
+    "librtmp.so.1": "15a2a75e8c437b9c99971b5ee10278ab110beef1a56d1d9e5d6759ea140e98ac",
+    "libsasl2.so.2": "d3563d9017796d7304a815c959cfc5f4bb2cd3b9c2779188af4261f6870ce14e",
+    "libssh.so.4": "361edbd89bade046fcf5a7eb4d9fdf2778d2f85444fb502edee801f3a51b5a92",
+    "libssl.so.3": "4d1e02ad7927d724df5b3d59d6ec4f5a04e871fb74daf01c18d0714e2fafed2f",
+    "libstdc++.so.6": "a0a19f42e7000e42d63823b037626f771c2ee79be75869aed9bb16b011cc70e1",
+    "libtasn1.so.6": "59994414d0cdec4f678ef91eaaafc44b26b00bca507e4cc7978caaf79f584173",
+    "libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+    "libunistring.so.5": "7bcf825cd449892db5105ad2aed91dcf94a27b796426600c765720c584c54dd1",
+    "libxml2.so.2": "209e941be9eb2eb9ab36caaa0b81d1c6b36c8f5d7268c24f19e81039137e6485",
+    "libzstd.so.1": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "libLLVM.so.18.1": "5c3a63957e28c15cdf1503892074f032d29b72e36a9824a77dfa87e48a0dafb0",
+    "libz.so.1": "637db9444a0be5e2c3916b839855fc13e075178734dd3f549d37244203aebd14",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "python3": {
+   "path": "/usr/local/bin/python3",
+   "present": true,
+   "sha256": "0d99a82758887aea261213f9e67b3b295ba6848ef5eba58fc9bce28250d0ca21",
+   "version": "Python 3.13.18",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libdl.so.2": "a03f5dd0fc276036fcd3c8f593857efee86d5c134dad1db65c5a95f8fddae719",
+    "libm.so.6": "9f251faba7797b5ff70da47a84169d1d1d3f31516660f55cf301bb5647222416",
+    "libpthread.so.0": "2dbaaf1b803c26fb3d9c683a151de943e9a18cdaadc1ccdb8eaa320e4f7c1495",
+    "librt.so.1": "873e6886ec80b27fa32de968c4e0f1a3b9748c6552e36dc689af2ff63c0788bb",
+    "libutil.so.1": "01da5754a57c81b904b63121a2dc6614eac73e77e0ebed6fbc6a2d8439d91e7f",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "bash": {
+   "path": "/usr/local/bin/bash",
+   "present": true,
+   "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+   "version": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libtinfo.so.6": "e6089d7bb95eee5b545f3770dd69095b0bca47d26701cad145af429561d16306",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  },
+  "git": {
+   "path": "/usr/bin/git",
+   "present": true,
+   "sha256": "a0a76ac6375e4ae41f4a89e0ee327f9dc25bc1e4d36577eab619975c34118ed2",
+   "version": "git version 2.43.0",
+   "libraries": {
+    "libc.so.6": "097407f53c91508039447fce0de01efeb60360abaa6508a47ec9023ff1d63514",
+    "libpcre2-8.so.0": "6075a70c30fd7216b9214ae50f2def0ce835092b034088ed9bd64c6a376c740f",
+    "ld-linux-x86-64.so.2": "bc3a160bc03c5b3d03f8eefada00cc99cb9dee5b0c1057565551b667e087df64",
+    "libz.so.1": "637db9444a0be5e2c3916b839855fc13e075178734dd3f549d37244203aebd14",
+    "stops-python-without-memory.so": "9f989462804b400c58a2442d3bbcaa7522c0d37e3440e34f3c9bee5008e59aca"
+   }
+  }
+ },
+ "system": {
+  "uname": [
+   "6.18.44-fc-v5705",
+   "#1 SMP PREEMPT_DYNAMIC @0",
+   "x86_64"
+  ],
+  "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+  "libc": "glibc 2.39"
+ },
+ "rows": [
+  {
+   "id": "M1",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M2",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M3",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C",
+    "TZ": "Asia/Tokyo"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M4",
+   "started": true,
+   "environment": {
+    "LC_ALL": "POSIX",
+    "HOME": "/nonexistent"
+   },
+   "umask": 63,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  },
+  {
+   "id": "M5",
+   "started": true,
+   "environment": {
+    "LC_ALL": "C.UTF-8",
+    "TZ": "America/Denver"
+   },
+   "umask": null,
+   "exit": 0,
+   "made": true,
+   "sha256": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+   "bytes": 4997416
+  }
+ ]
+}

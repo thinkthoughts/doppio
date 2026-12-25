@@ -1,0 +1,33 @@
+diff --git a/tools/check-planted/planted.py b/tools/check-planted/planted.py
+index c593351..1c9c16f 100644
+--- a/tools/check-planted/planted.py
++++ b/tools/check-planted/planted.py
+@@ -19,6 +19,7 @@ import concurrent.futures
+ import hashlib
+ import json
+ import os
++import re
+ import shutil
+ import signal
+ import subprocess
+@@ -316,8 +317,19 @@ def main():
+     # ---- one after the other: what must be made first, and what changes the project for the others
+     good = []
+     # what several cases share is built before, so that no two of them build it at the same moment
+-    uses = [{m for m in f"{module} {' '.join(str(change.get(k) or '') for k in MODULES)}".split()} for module, _, _, _, _, _, change in CASES.values()]
++    # (what a case names, and what that imports, and so on)
++    def with_imports(names):
++        seen, todo = set(), list(names)
++        while todo:
++            m = todo.pop()
++            path = f"{top}/{m.replace('.', '/')}.lean"
++            if m not in seen and os.path.isfile(path):
++                seen.add(m)
++                todo += re.findall(r"^(?:public )?import (?:all )?(\S+)", open(path).read(), re.M)
++        return seen
++    uses = [with_imports(f"{module} {' '.join(str(change.get(k) or '') for k in MODULES)}".split()) for module, _, _, _, _, _, change in CASES.values()]
+     shared = sorted(m for m in set().union(*uses) - {"Good"} if sum(m in u for u in uses) > 1)
++    print("built first:", *shared, flush=True)
+     subprocess.run(["lake", "build", "Cases.Stale", "Cases.CThm2", *shared], cwd=top, env=env, **quiet)
+     write("Cases/Stale.lean", "this file does not parse any more\n")
+     good.append(run("good", "--incremental"))
