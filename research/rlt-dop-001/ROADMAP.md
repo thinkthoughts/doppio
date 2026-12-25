@@ -84,8 +84,8 @@ Added after registration. The text above is as registered at `e56b228b`; [REVIEW
 | 2026-12-24 | Phase 0 | Reviewed, with five conditions |
 | 2026-12-24 | 001A1 small host | Done by the developer, `0e8c21d1` |
 | 2026-12-24 | 001A2 VPS replay | Complete, with two deviations. Both archives verified and [reconciled](001A/reconciliation/RECONCILIATION.md). |
-| 2026-12-24 | 001A3 larger host | [Plan](001A/replay/REPLAY-PLAN.md) approved for planning, with a 12-hour window and a €40 ceiling; availability to be confirmed; nothing provisioned |
-| | 001A acceptance | **Open:** A4 and A6f required and outstanding, A6c a deviation |
+| 2026-12-24 | 001A3 larger host | [Plan](001A/replay/REPLAY-PLAN.md) and [runbook](001A/replay/RUNBOOK.md) final for review, with a 12-hour window and a €40 ceiling; nothing provisioned |
+| | 001A acceptance | **Open:** A4, A6d at 100 cases and A6f required and outstanding. A6c accepted by [exception RX-001](001A/REVIEWER-DECISIONS-001.md) |
 | | 001B–001F | Not started |
 
 New findings: [DOP-F13 and DOP-F14](001A/reconciliation/FINDINGS.md). Proposed RLT-RV requirements: [three](001A/reconciliation/RLT-RV-PROPOSALS.md).

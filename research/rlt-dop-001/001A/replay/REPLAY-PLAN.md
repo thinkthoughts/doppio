@@ -1,17 +1,17 @@
 # Full soundness replay, 001A3
 
-**State:** final for review, 2026-12-24. Nothing is provisioned, and the full run has not been tried. It would settle A4, A5 and A6f.
+**State:** final for review, 2026-12-24. Nothing is provisioned, and the full run has not been tried. It would settle A4, A5, A6d and A6f. [RUNBOOK.md](RUNBOOK.md) has the exact steps.
 
 ## Recommended host
 
 | | Recommended | Smallest acceptable | Why |
 |---|---|---|---|
 | RAM | **128 GiB** | 96 GiB | con-leche and Doppio run side by side at about 53 GiB; the build is unmeasured below 64 threads |
-| Threads | **16** | 8 | see below |
+| Threads | **32** | 16 | see below |
 | Disk | **250 GB SSD** | 200 GB | expected use 60–80 GB; the script needs 140 GB free |
-| System | Ubuntu 22.04 or 24.04, x86-64, ordinary user | | |
+| System | Ubuntu 24.04, x86-64, ordinary user | | the forms test needs Python 3.12 |
 
-**Expected time:** 5–7 hours on 16 threads. Allow a 12-hour window.
+**Expected time:** 5–7 hours. Allow a 12-hour window.
 
 ## Where the estimates come from
 
@@ -30,7 +30,7 @@
 
 The scaled figures assume cost grows with lines of source. The current binary's tree differs in content, so treat them as planning values.
 
-**Threads and money:** build work dominates and is roughly constant in core-hours, so 32 threads costs about the same per build and finishes sooner. Sixteen is recommended because the later steps are mostly single-threaded.
+**Threads and money:** build work dominates and is roughly constant in core-hours, so 32 threads costs about the same per build and finishes sooner. The approved host has 32; the later steps are mostly single-threaded.
 
 ## Approval and cost
 
@@ -71,33 +71,39 @@ The Lean digest is of the file we downloaded on 2026-12-24 over HTTPS. We found 
 
 ## What it captures
 
-`replay.sh` runs upstream's `check.sh --lean-kernel` from nothing, then adds our own readings.
+`replay.sh` runs upstream's `check.sh --lean-kernel` from nothing, the byte-layer check and the forms test at 100 cases per form, then adds our own readings. Files are under `evidence/attempt-N/`.
 
 | Item | File |
 |---|---|
-| Theorem statements as Lean prints them, and `#print axioms` | `theorem.log`, `theoremAlso.log`, `statement*.log` |
+| Theorem statements as Lean prints them, and `#print axioms` | `check-1/theorem*.log`, `statement-as-read-1.txt` |
+| con-leche's verdict and statement comparison, Lean kernel's verdict | `check-1.log`, `check-1/` |
 | Axioms, declaration counts, targets, digest of the export, by our own parser | `export-inventory.json` |
-| con-leche's verdict and statement comparison | `con-leche.log`, `comparison.log` |
-| Lean kernel's verdict | `leanchecker.log` |
-| Doppio on its own proof, sealed input, judged by the study's rules | `doppio-sealed.json` |
 | Byte layer regenerated from the binary | `A6f-bytes-layer.log` |
-| Memory and disk every 10 seconds | `usage.txt`, `peaks.txt` |
+| Processor and decoder tests | `A6d-forms.log`, `processor.tsv`, `decoder.txt` |
+| Doppio on its own proof, sealed input, judged by the study's rules | `doppio-sealed.json` |
+| Memory and disk every 10 seconds; host settings | `usage.txt`, `peaks.txt`, `environment.txt` |
 
 Doppio accepting its own proof is corroboration only. con-leche is a related engine. The strongest results here are Lean's build and `leanchecker`, and those two share Lean's kernel. An unrelated engine enters in 001C.
 
-## How to read the end
+## Provisioning and running
 
-| Result | Meaning |
+[RUNBOOK.md](RUNBOOK.md) has the exact steps, the recovery table and the meaning of each exit code.
+
+## Tested so far
+
+Rehearsals on the developer host, with the real binary, a real small Lean export and a stand-in for upstream's scripts. The log is [rehearsal/](rehearsal/).
+
+| Case | Outcome |
 |---|---|
-| `CHECKED`, with the statement and three axioms as registered | A4 holds on that host |
-| `NOT CONFIRMED` (exit 3) | INCONCLUSIVE: a second checker gave no answer |
-| `FAILED` | a deviation; keep everything and stop |
-| con-leche silent for much longer than the build | stop it; rerun by hand with `./check.sh --incremental --jobs=1`, recorded as a separate attempt |
+| All stages succeed | every gate marked, exit 0 |
+| con-leche goes silent | stopped, one more try with one worker, A4 `RESUMED`, exit 3 |
+| A checker refuses, or gives no verdict | `DEVIATION`, exit 1; `INCONCLUSIVE`, exit 3 |
+| Interrupted, then resumed | evidence of both attempts sealed; A4 `RESUMED` |
+| Killed, then resumed with `--fresh` | the leftover process is named first; then built from nothing |
+| Hang-up signal | the run goes on |
+| The time window ends during `check.sh` | test in progress at this commit |
+| Retrieval, also of a damaged archive | checked; the damaged one is reported as wrong |
 
-## Before provisioning
+The real setup stage and the start of upstream's own `check.sh`: test in progress at this commit.
 
-1. Approve the host size, budget and time window.
-2. Run `replay.sh --work DIR --preflight` on the host.
-3. Decide whether to keep the 11 GB export. 001C would need it again; its digest is recorded either way.
-
-**Tested so far:** the script's syntax, its early allocation check, and its inventory and sealed-run steps on small exports.
+**Unmeasured until the real run:** the full build, the byte-layer check and the forms test at 100 cases, with their times and memory on this host.

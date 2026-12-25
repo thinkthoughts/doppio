@@ -1,0 +1,3 @@
+$ sudo sysctl vm.mmap_rnd_bits kernel.randomize_va_space
+vm.mmap_rnd_bits = 32
+kernel.randomize_va_space = 2

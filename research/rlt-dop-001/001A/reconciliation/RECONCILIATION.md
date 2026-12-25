@@ -1,5 +1,7 @@
 # RLT-DOP-001A2 — VPS reconciliation
 
+> **Update, 2026-12-24, after `11b650f4`.** The reviewer accepted A6c as an explained environmental deviation, by [exception RX-001](../REVIEWER-DECISIONS-001.md). The failed runs stay recorded as failed. The VPS setting is in [VPS-CONFIG-001](../addenda/VPS-CONFIG-001/ADDENDUM.md). A6d now requires 100 cases per form.
+
 **2026-12-24. Complete.** Both archives were received and verified here. This replaces the open version at `558df4b7`. RLT-DOP-001A is **not accepted**: A4 and A6f are outstanding, and A6c is a deviation.
 
 ## Evidence identities
@@ -32,8 +34,8 @@ VPS: Ubuntu 22.04.5, Linux 6.8.0-138, 4 threads, ordinary user, harness `0e8c21d
 | B03 Other binutils (information) | 2.42 identical | 2.38 identical | Recorded |
 | A6a Arena, upstream script | 135 / 95 / 8 | 135 accepted, 95 rejected, 8 declined | **Reproduced on both** |
 | A6b Controls, sealed harness | 366 of 366 | 366 of 366 | **Reproduced on both** |
-| A6c Start tests | passed after reruns | 5 of 6 groups; `cmdline` 1 failure, then 3 on rerun | **Deviation**, DOP-F13 |
-| A6d Processor and decoder | 20 cases per form | NOT_RUN | Reduced, developer host only |
+| A6c Start tests | passed after reruns | 5 of 6 groups; `cmdline` 1 failure, then 3 on rerun | **Deviation**, accepted by RX-001, DOP-F13 |
+| A6d Processor and decoder | 20 cases per form | NOT_RUN | **Outstanding** at 100 cases; the 20-case run is kept |
 | A6e `planted.py` | 119 of 119 as ordinary user | **118 of 119**, then 119 of 119 on rerun | **Passed on rerun**, first result kept, DOP-F14 |
 | A4 Proof replay | outstanding | OUTSTANDING | **Outstanding** |
 | A5 Lean kernel on the export | outstanding | OUTSTANDING | **Outstanding** |
@@ -54,7 +56,7 @@ VPS: Ubuntu 22.04.5, Linux 6.8.0-138, 4 threads, ordinary user, harness `0e8c21d
 
 ## The two deviations
 
-- **A6c:** `ENOMEM` on the second memory reservation, at sizes thousands of times the default. Address randomisation explains the trace and reproduces the failures here. One VPS setting is still to be read. See [DOP-F13](FINDINGS.md).
+- **A6c:** `ENOMEM` on the second memory reservation, at sizes thousands of times the default. Address randomisation explains the trace and reproduces the failures here. See [DOP-F13](FINDINGS.md).
 - **A6e:** the failing case, `also-other-definition`, is one of the two that share an unprepared module, and it failed on that module. See [DOP-F14](FINDINGS.md).
 
 Neither shows a violation of logical soundness. In A6c, Doppio answered 125, "nothing checked". In A6e, `check.sh` stopped at an earlier step than the test requires, and still refused.

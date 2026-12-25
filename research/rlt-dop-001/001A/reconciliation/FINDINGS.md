@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| **State** | `ENOMEM` confirmed in the archives. Mechanism reproduced on the developer host. Its link to the VPS is strongly supported and awaits one reading. |
-| **Gate** | A6c stays a **deviation** |
+| **State** | **Explained.** `ENOMEM` confirmed in the archives, mechanism reproduced on the developer host, VPS setting read as 32 afterwards |
+| **Gate** | A6c stays a **deviation**, accepted by [exception RX-001](../REVIEWER-DECISIONS-001.md) |
 | **Soundness** | No violation. Every refused run ended with 125, "nothing checked". |
-| **Upstream report** | Unpublished |
+| **Upstream report** | [Approved](upstream-reports/ISSUES.md) |
 
 **On the VPS**
 
@@ -37,7 +37,7 @@ The reservation limit (`ulimit -v`) was unlimited and `vm.overcommit_memory` was
 
 A gap of 10.4 TiB, as on the VPS, needs a setting of 32 under Linux's usual layout.
 
-**Still to read on the VPS:** `sysctl vm.mmap_rnd_bits kernel.randomize_va_space`. Values of 32 and 2 would complete the evidence. The setting was left out of both archives, so the cause on the VPS is inferred until then.
+**The VPS setting:** read as 32, with `kernel.randomize_va_space` 2, after both runs ([VPS-CONFIG-001](../addenda/VPS-CONFIG-001/ADDENDUM.md)). Neither archive recorded it. The trace shows independently that the diagnostic run had 32. For the original run it is an inference.
 
 **Practical effect.** By this arithmetic, refusals from this cause begin above about 57,000 GiB. The default is 21 GiB.
 
@@ -49,7 +49,7 @@ A gap of 10.4 TiB, as on the VPS, needs a setting of 32 under Linux's usual layo
 | **Gate** | A6e passed on rerun, 119 of 119. The original 118 of 119 is kept. |
 | **Where** | `tools/check-planted/planted.py` at `519cff12` |
 | **Soundness** | None. It concerns a test of the checking script. |
-| **Upstream report** | Ready for the reviewer |
+| **Upstream report** | [Approved](upstream-reports/ISSUES.md) |
 
 **In the source.** The script builds shared modules first, "so that no two of them build it at the same moment". It finds them from the modules each case names. `Cases.BadUsed` is named by no case: it is imported by `Cases.AlsoBad` and `Cases.MainBad`. The cases `also-other-definition` and `other-definition` therefore both compile it. They are neighbours in the list and run in a pool of eight. A scan of all cases finds this one gap only.
 

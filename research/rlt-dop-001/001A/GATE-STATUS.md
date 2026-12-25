@@ -32,15 +32,15 @@ Later stages: 001B–001F have not started.
 | A2 | yes | **Reproduced on both hosts** |
 | A3 | open allowed | **Reproduced across two hosts**: 10 rebuilds, one digest |
 | A4 | yes | **Outstanding**: larger host |
-| A5 | open allowed | **Outstanding**: larger host |
+| A5 | open allowed; runs as planned | **Outstanding**: larger host |
 | A6a | yes | **Reproduced on both hosts** |
 | A6b | yes | **Reproduced on both hosts**: 366 of 366 |
-| A6c | yes | **Deviation** on the VPS: DOP-F13 |
-| A6d | yes | **Reduced run**, developer host only: 20 cases per form |
+| A6c | yes | **Deviation** on the VPS, accepted as environmental by [exception RX-001](REVIEWER-DECISIONS-001.md): DOP-F13. The failed runs stay failed. |
+| A6d | yes, at 100 cases per form | **Outstanding**: larger host. The 20-case run is kept as earlier evidence. |
 | A6e | yes | **Passed on rerun**, 119 of 119; the original 118 of 119 is kept: DOP-F14 |
 | A6f | yes | **Outstanding**: larger host |
 | A7 | open allowed | **Not run** |
 
 No result is RLT-RV-admitted.
 
-**Before 001A can be accepted:** A4 and A6f reproduced, and the reviewer's decisions on the A6c deviation and the size of A6d.
+**Before 001A can be accepted:** A4, A6d and A6f reproduced on the larger host, and the reviewer's acceptance. The host is not provisioned.
