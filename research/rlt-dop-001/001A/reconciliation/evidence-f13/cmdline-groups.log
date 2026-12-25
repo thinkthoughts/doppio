@@ -1,0 +1,54 @@
+== vm.mmap_rnd_bits 28
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 56, 1 in 13, 125 in 6219, 3 in 11: ok
+start-tests: PASS, 6299 runs, 0 failures, 7 s
+== vm.mmap_rnd_bits 28
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 56, 1 in 13, 125 in 6219, 3 in 11: ok
+start-tests: PASS, 6299 runs, 0 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 54, 1 in 13, 125 in 6221, 3 in 11: 2 FAILED
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/3/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/3/00002-g' '--work-gib' '60000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 2 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 53, 1 in 13, 125 in 6222, 3 in 11: 3 FAILED
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/4/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/4/00002-g' '--work-gib' '60000': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/4/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 3 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 54, 1 in 13, 125 in 6221, 3 in 11: 2 FAILED
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/5/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/5/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 2 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 53, 1 in 13, 125 in 6222, 3 in 11: 3 FAILED
+FAILED cmdline: '--work-gib' '60000' '/home/rltuser/cg/6/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/6/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/6/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 3 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 54, 1 in 13, 125 in 6221, 3 in 11: 2 FAILED
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/7/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/7/00002-g' '--work-gib' '60000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 2 failures, 7 s
+== vm.mmap_rnd_bits 32
+start-tests: /home/rltuser/acc/doppio/checker/bin/doppio sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+start-tests: Linux 6.18.44-fc-v5705, 2 jobs, seed 1, 683 exports of /home/rltuser/acc/doppio/.lake/packages/con-leche/tests/e2e
+start-tests: cmdline   6299 runs, status 0 in 54, 1 in 13, 125 in 6221, 3 in 11: 2 FAILED
+FAILED cmdline: '--work-gib' '63000' '/home/rltuser/cg/8/00002-g': status 125, wanted {0, 3}
+FAILED cmdline: '/home/rltuser/cg/8/00002-g' '--work-gib' '63000': status 125, wanted {0, 3}
+start-tests: FAILED, 6299 runs, 2 failures, 7 s

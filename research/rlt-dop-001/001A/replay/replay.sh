@@ -34,7 +34,7 @@ echo "preflight: ok"; [ $pre = 0 ] || exit 0
 mkdir -p "$work/evidence"; work=$(realpath "$work"); ev=$work/evidence bad=0
 export TMPDIR=$work/tmp; mkdir "$TMPDIR"; unset ELAN_TOOLCHAIN LEAN_PATH LEAN_SRC_PATH
 gate() { printf '%s\t%s\t%s\n' "$1" "$2" "$3" | tee -a "$ev/gates.tsv"; [ "$2" = PASS ] || bad=1; }
-{ date -u +%FT%TZ; git -C "$repo" rev-parse HEAD; uname -a; cat /etc/os-release; lscpu; free -m; df -h "$work"; python3 --version; } > "$ev/environment.txt" 2>&1
+{ date -u +%FT%TZ; git -C "$repo" rev-parse HEAD; uname -a; cat /etc/os-release; lscpu; free -m; df -h "$work"; python3 --version; grep . /proc/sys/vm/{mmap_rnd_bits,overcommit_memory,max_map_count} /proc/sys/kernel/randomize_va_space; } > "$ev/environment.txt" 2>&1
 curl -fsSL --retry 3 -o "$work/lean.tar.zst" $LEAN_URL && [ "$(sha256sum < "$work/lean.tar.zst" | cut -d' ' -f1)" = $LEAN_SHA ] || stop "Lean is not the registered file"
 mkdir "$work/lean" && zstd -dc "$work/lean.tar.zst" | tar x -C "$work/lean" --strip-components=1 || exit 2
 export PATH=$work/lean/bin:$PATH

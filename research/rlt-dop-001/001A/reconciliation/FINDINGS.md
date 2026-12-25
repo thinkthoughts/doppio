@@ -1,41 +1,67 @@
 # Findings DOP-F13 and DOP-F14
 
-Phase 0 used F-01 to F-12, and 001A used R-1 to R-8. F-13 and F-14 were free, in this repository and in RLT-RV. `DOP-F13` and `F-13` name the same finding.
+`DOP-F13` and `F-13` name the same finding, as do `DOP-F14` and `F-14`. The versions at `558df4b7` were written before the VPS archives arrived.
 
-## DOP-F13 — Allocation failure in the start tests on the VPS
+## DOP-F13 — The start tests expect very large reservations to succeed
 
 | | |
 |---|---|
-| **State** | Registered from the reviewer's report; evidence not inspected here |
-| **Reported** | A6c deviated on the VPS, and `ENOMEM` is confirmed |
-| **Open** | Why Linux refused the memory |
-| **Effect** | A6c stays a deviation |
-| **Soundness** | No logical violation shown. The theorem lets `mmap` fail. |
+| **State** | `ENOMEM` confirmed in the archives. Mechanism reproduced on the developer host. Its link to the VPS is strongly supported and awaits one reading. |
+| **Gate** | A6c stays a **deviation** |
+| **Soundness** | No violation. Every refused run ended with 125, "nothing checked". |
+| **Upstream report** | Unpublished |
 
-Upstream's text says a refused mapping ends the run with status 125, "nothing checked". The archive should show whether that happened. A status 0 after a refused mapping would be a different and serious finding.
+**On the VPS**
 
-Needed from the archive: the test group and case, the call that failed and its size, the `--work-gib` value, `ulimit -v`, `vm.overcommit_memory`, `vm.max_map_count`, any container memory limit, and free memory and swap at that moment.
+| Source | `--work-gib` 40000 | 60000 | 63000 |
+|---|---|---|---|
+| Original `cmdline` group | passed | passed | 1 of 2 refused |
+| Rerun | passed | 1 of 2 refused | 2 of 2 refused |
+| Targeted probes | 0 of 3 refused | 1 of 3 | 2 of 3 |
 
-Two places in the start tests expect a large reservation to succeed, so they are the first to compare: an address-space limit of 50 GiB in `errors`, and `--work-gib` values of many thousands in `cmdline`.
+The reservation limit (`ulimit -v`) was unlimited and `vm.overcommit_memory` was 0.
+
+**What the trace shows.** At 63000, Doppio reserves two regions of 61.5 TiB each. A process has 128 TiB. The first region was placed with 56.1 TiB free below it and 10.4 TiB above it. The total free space was enough, and each piece was too small for the second region.
+
+**The mechanism.** Linux starts mappings at a random distance below the top of the address space. `vm.mmap_rnd_bits` sets how far: up to 1 TiB at 28, and up to 16 TiB at 32. Upstream's test requires success whenever 3 TiB is spare, which suits 28 and is too small for 32. The spare space is 5.0 TiB at 63000, 10.8 TiB at 60000 and 49.9 TiB at 40000.
+
+**Reproduced here**, changing that one setting:
+
+| Test | At 28 | At 32 |
+|---|---|---|
+| 40000, refused | 0 of 400 | 0 of 400 |
+| 60000, refused | 0 of 400 | 142 of 400 (36%; 32% predicted) |
+| 63000, refused | 0 of 400 | 284 of 400 (71%; 69% predicted) |
+| Traced runs that contradict the free-space rule | 0 of 300 | 0 of 300 |
+| Upstream's `cmdline` group | 2 of 2 passed | 6 of 6 failed, 2 or 3 failures each, only at 60000 and 63000 |
+
+A gap of 10.4 TiB, as on the VPS, needs a setting of 32 under Linux's usual layout.
+
+**Still to read on the VPS:** `sysctl vm.mmap_rnd_bits kernel.randomize_va_space`. Values of 32 and 2 would complete the evidence. The setting was left out of both archives, so the cause on the VPS is inferred until then.
+
+**Practical effect.** By this arithmetic, refusals from this cause begin above about 57,000 GiB. The default is 21 GiB.
 
 ## DOP-F14 — Two parallel planted cases compile one shared module
 
 | | |
 |---|---|
-| **State** | The overlap is shown in upstream's source and can fail, reproduced here. Its link to the VPS result is **suspected**. |
+| **State** | Defect confirmed in the source and reproduced as a build failure. It is the **likely** explanation of the VPS result; concurrency there was not recorded. |
+| **Gate** | A6e passed on rerun, 119 of 119. The original 118 of 119 is kept. |
 | **Where** | `tools/check-planted/planted.py` at `519cff12` |
-| **Effect** | `planted.py` can report a wrong case although `check.sh` is right |
 | **Soundness** | None. It concerns a test of the checking script. |
+| **Upstream report** | Ready for the reviewer |
 
 **In the source.** The script builds shared modules first, "so that no two of them build it at the same moment". It finds them from the modules each case names. `Cases.BadUsed` is named by no case: it is imported by `Cases.AlsoBad` and `Cases.MainBad`. The cases `also-other-definition` and `other-definition` therefore both compile it. They are neighbours in the list and run in a pool of eight. A scan of all cases finds this one gap only.
 
-**In practice.** Two Lake builds shaped like these cases, with start offsets and load:
+**Reproduced here** with two Lake builds shaped like these cases, with start offsets and load:
 
 | `Cases.BadUsed` built before | Rounds | Failed |
 |---|---:|---:|
 | No | 390 | 8 |
 | Yes | 260 | 0 |
 
-Without offsets or load, 150 rounds gave no failure. The saved failure log names `Cases.BadUsed`: "no such file or directory", on its `.olean`.
+Without offsets or load, 150 rounds gave no failure.
 
-**Still open.** Which VPS case scored wrong, and with what message. If it was one of these two with this error, the overlap becomes the likely explanation. Any other case needs another one. One passing rerun fits both.
+**On the VPS.** The case that failed was `also-other-definition`. It stopped at step 2 with "no such file or directory" on `Cases/BadUsed.olean`, where step 6 was required. The case, module and error all match the reproduction. On rerun it reached step 6 as required.
+
+**What stays open.** The VPS logs hold no times that show both builds running together, so the root cause there is inferred.

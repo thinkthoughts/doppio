@@ -32,24 +32,32 @@ The scaled figures assume cost grows with lines of source. The current binary's 
 
 **Threads and money:** build work dominates and is roughly constant in core-hours, so 32 threads costs about the same per build and finishes sooner. Sixteen is recommended because the later steps are mostly single-threaded.
 
-## Cost
+## Approval and cost
 
-Prices were read on 2026-12-24 from price-comparison sites. Confirm them with the provider before ordering.
+Approved by the reviewer for planning on 2026-12-24: **Hetzner CCX53, a 12-hour window and a €40 ceiling.** Provisioning waits for a separate go-ahead.
 
-| Option | Host | Price per hour | 7 hours | 12-hour window |
-|---|---|---:|---:|---:|
-| **A. AWS r7a.4xlarge** | 16 vCPU, 128 GiB, disk extra | $1.2172 | $8.52 | $14.61 |
-| **B. Hetzner CCX53** | 32 vCPU, 128 GB, 600 GB disk included | €0.8550 | €5.99 | €10.26 |
+| Condition | State |
+|---|---|
+| Reconciliation complete | Met |
+| Live price confirmed | Read from [Hetzner's page](https://www.hetzner.com/cloud/general-purpose/) on 2026-12-24, in a stored copy; confirm in the console when ordering |
+| Resource available | **Open.** The page's text calls every plan "currently unavailable", which may be hidden template text. The console settles it. |
+| Account limit allows 32 dedicated vCPUs | **Open.** The console shows it. |
 
-- Sources: [cloudpricer.io](https://www.cloudpricer.io/compute/aws/r7a.4xlarge) for A (cheapest region), [eucloudcost.com](https://www.eucloudcost.com/providers/hetzner/) for B. Tax is left out.
-- A also needs a 250 GB volume. For a 12-hour window we expect under $1; this figure is our estimate.
-- **Suggested ceiling: $40 or €40**, enough for one full repeat. Upstream warns that a con-leche run may hang, so set the ceiling as a hard stop.
-- **B is the recommended choice:** more threads, disk included, and a lower price. Its 128 GB is about 119 GiB, which meets the script's 88 GiB check. A uses the processor family of upstream's Mathlib figure, which matters for speed comparisons in 001D and little here.
-- A host left running is the main cost risk: B is listed at €533.49 a month. Delete the host once the evidence archive is copied and its digest checked.
+| CCX53: 32 vCPU, 128 GB, 600 GB disk | Per month | Per hour | 7 hours | 12 hours |
+|---|---:|---:|---:|---:|
+| **Helsinki** (recommended) | €453.49 | €0.7267 | €5.09 | €8.72 |
+| Nuremberg | €533.99 | €0.8550 | €5.99 | €10.26 |
+
+- Prices exclude VAT. Hetzner's page gives one hourly price without a location; it is matched here to the lowest monthly price. The Nuremberg hourly price is from [eucloudcost.com](https://www.eucloudcost.com/providers/hetzner/).
+- The €40 ceiling covers a full repeat at either location. Upstream warns that a con-leche run may hang, so treat the ceiling as a hard stop.
+- A host left running is the main cost risk. Delete it once the evidence archive is copied and its digest checked.
+- Fallback, outside this approval: AWS r7a.4xlarge, listed at $1.2172 an hour, or $14.61 for 12 hours, plus a disk ([cloudpricer.io](https://www.cloudpricer.io/compute/aws/r7a.4xlarge)).
 
 ## Lessons from the VPS
 
-The VPS is reported to have refused an allocation (DOP-F13). `replay.sh` therefore runs Doppio on a small file right after cloning, before the hours of building. If the host refuses the default reservation, it stops there.
+- **Reservations.** The refusals in DOP-F13 begin at sizes near 57,000 GiB, far above the default 21. `replay.sh` still checks the default on a small file before the hours of building, and records `vm.mmap_rnd_bits`.
+- **`planted.py`.** It can fail by chance (DOP-F14). Keep any failed first result and rerun it once.
+- **Disk.** The VPS fell to 8 GB free during the diagnosis, so the larger host needs its own disk.
 
 ## Pins
 

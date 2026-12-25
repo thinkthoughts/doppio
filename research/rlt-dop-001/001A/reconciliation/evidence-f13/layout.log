@@ -1,0 +1,6 @@
+bits 28
+work-gib=63000 runs=150 {'refused': 0, 'granted': 150} disagreeing with the prediction: 0; space above the first mapping: 0.02 to 1.01 TiB
+work-gib=60000 runs=150 {'refused': 0, 'granted': 150} disagreeing with the prediction: 0; space above the first mapping: 0.02 to 1.01 TiB
+bits 32
+work-gib=63000 runs=150 {'refused': 103, 'granted': 47} disagreeing with the prediction: 0; space above the first mapping: 0.18 to 16.00 TiB
+work-gib=60000 runs=150 {'refused': 56, 'granted': 94} disagreeing with the prediction: 0; space above the first mapping: 0.08 to 16.00 TiB

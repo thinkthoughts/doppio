@@ -1,0 +1,10 @@
+6.18.44-fc-v5705; mmap_rnd_bits at start 28; randomize_va_space 2; overcommit 0
+ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+3808665128d731ece1071a7415aa9393f531780bc3cc9aaf867f04d9722e8ada
+bits=28 work-gib=40000 runs=400 status0=400 status125=0 other=0
+bits=28 work-gib=60000 runs=400 status0=400 status125=0 other=0
+bits=28 work-gib=63000 runs=400 status0=400 status125=0 other=0
+bits=32 work-gib=40000 runs=400 status0=400 status125=0 other=0
+bits=32 work-gib=60000 runs=400 status0=258 status125=142 other=0
+bits=32 work-gib=63000 runs=400 status0=116 status125=284 other=0
+restored mmap_rnd_bits 28
