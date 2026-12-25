@@ -1,12 +1,10 @@
-> **DRAFT, NOT POSTED.** For Dan's review. Checked 2026-12-24: the upstream tracker holds one merged pull request and no report of this.
-
-# planted.py: `Cases.BadUsed` can be compiled by two parallel cases at once
+planted.py: two parallel cases can compile `Cases.BadUsed` at the same time
 
 **Commit:** `519cff12133ef034313107a7b46c8822be52f905`. Lean and Lake 4.37.0, Linux x86-64.
 
-Thank you for shipping `planted.py`; it made it easy for us to test `check.sh` independently. We think one of its cases can occasionally fail for a reason unrelated to `check.sh`.
+Thank you for shipping `planted.py`; it made it easy for us to test `check.sh` independently. One of its cases can occasionally fail for a reason unrelated to `check.sh`. It affects this test only.
 
-**What we saw.** On an Ubuntu 22.04 host, one run ended with 118 of 119 as required. The case `also-other-definition` stopped at step 2 instead of step 6:
+**What we saw.** On Ubuntu 22.04, one run ended with 118 of 119 as required. The case `also-other-definition` stopped at step 2, where step 6 is required:
 
 ```
 ✖ [12/15] Building Cases.BadUsed (509ms)
@@ -17,16 +15,22 @@ check: 2 build: lake build Good failed
 
 A rerun on the same host gave 119 of 119.
 
-**What we think happens.** `planted.py` builds shared modules first, so that parallel cases do not compile the same one together. It collects them from the modules that each case names. `Cases.BadUsed` is reached only through imports, from `Cases.AlsoBad` and `Cases.MainBad`, so it is left out. `also-other-definition` and `other-definition` are neighbours in the list and can then compile it at the same moment.
+**What we think happens.** `planted.py` builds shared modules first, so that parallel cases do not compile the same one together. It collects them from the modules that each case names. `Cases.BadUsed` is reached only through imports, from `Cases.AlsoBad` and `Cases.MainBad`, so it is left out. The cases `also-other-definition` and `other-definition` are neighbours in the list and can then compile it at the same time.
 
-**How we reproduced it.** Our scripts run the two Lake builds of those cases on a small copy of the files, removing the shared outputs each round. With start offsets of up to 250 ms and some load, 8 of 390 rounds failed with the same error. With `Cases.BadUsed` built beforehand, 0 of 260 failed. Without offsets or load we saw 0 failures in 150.
+**How we reproduced it.** Our scripts run the two Lake builds of those cases on a small copy of the files, removing the shared outputs each round:
 
-Our logs from the original run do not show the two builds overlapping, so the link to that run is an inference from the matching case, module and error.
+| `Cases.BadUsed` built beforehand | Start offsets and load | Rounds | Failed |
+|---|---|---:|---:|
+| no | up to 250 ms, three background Lean processes | 390 | 8 |
+| yes | the same | 260 | 0 |
+| no | none | 150 | 0 |
 
-Scripts and logs: https://github.com/thinkthoughts/doppio/tree/rlt-dop-001a/research/rlt-dop-001/001A/reconciliation/evidence-f14
+We kept the log of one of the 8 failures. It shows the same error on the same file.
+
+**What we have not shown.** The logs of the 118-of-119 run have no times that show the two builds overlapping. The link to that run is an inference from the matching case, module and error.
 
 **A possible fix.** Add `Cases.BadUsed` to the modules built first, beside `Cases.Stale` and `Cases.CThm2`, or follow imports when collecting shared modules.
 
-**Scope.** This affects the test only. We saw nothing wrong with `check.sh`, the binary or the proof.
+**Evidence:** [scripts and logs](https://github.com/thinkthoughts/doppio/tree/12387de947de2d93cf1b88efe68a47fe196c98ed/research/rlt-dop-001/001A/reconciliation/evidence-f14), [analysis](https://github.com/thinkthoughts/doppio/blob/12387de947de2d93cf1b88efe68a47fe196c98ed/research/rlt-dop-001/001A/reconciliation/FINDINGS.md).
 
-*Prepared with AI assistance (Claude) and reviewed by [name].*
+*Prepared with AI assistance (Claude) and reviewed by Dan Hawkley.*

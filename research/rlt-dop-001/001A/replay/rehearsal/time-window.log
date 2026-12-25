@@ -1,0 +1,25 @@
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705, 2 threads, 7 GiB memory available, 29 GiB disk free
+settings: overcommit_memory 0, build threads 2, con-leche workers 8
+preflight: ok
+2026-12-25T01:50:54Z attempt 1, 1828 s left of the window
+sealed: replay-01-setup.tar.gz	66ec9752730595be825d596305eefd0a05e938b0bc9308a510540a5d44926d33	0952669766282094eb45617e2a72353961190b56912f45db82201db242c6260b	5
+2026-12-25T01:50:54Z check.sh try 1: workers 8 from nothing
+try 1 exit 124 time after 1832 s
+2026-12-25T02:21:26Z gate A5 REHEARSAL-NOT_RUN: see check-1.log
+2026-12-25T02:21:26Z gate A4 REHEARSAL-NOT_RUN: stopped: time
+sealed: replay-02-check.tar.gz	7d08a5bb5340c70bcae968ac55b162af67298966d4c8a2d384177983b07bd04a	a82039061e5fe301744c3976687133d2dfc751abb327b799a94b806aaf5dc5ab	9
+2026-12-25T02:21:26Z gate UPSTREAM REHEARSAL-PASS: scratch clone unchanged
+2026-12-25T02:21:26Z end of attempt 1: unfinished
+sealed: replay-03-unfinished.tar.gz	de7ee9209791e38c0836a3e6285da85104751f61aeec4adf631e3111edf4c0b3	b444fa35718d9fb2c67b05f402ed74e825504e9235c4f6b8834b4eaedc7699f4	10
+
+A4                     REHEARSAL-NOT_RUN: stopped: time
+A5                     REHEARSAL-NOT_RUN: see check-1.log
+A6d                    NOT_RUN
+A6f                    NOT_RUN
+A4-doppio-self-check   NOT_RUN
+UPSTREAM               REHEARSAL-PASS: scratch clone unchanged
+sealed archives (name, archive SHA-256, manifest SHA-256, files):
+replay-01-setup.tar.gz	66ec9752730595be825d596305eefd0a05e938b0bc9308a510540a5d44926d33	0952669766282094eb45617e2a72353961190b56912f45db82201db242c6260b	5
+replay-02-check.tar.gz	7d08a5bb5340c70bcae968ac55b162af67298966d4c8a2d384177983b07bd04a	a82039061e5fe301744c3976687133d2dfc751abb327b799a94b806aaf5dc5ab	9
+replay-03-unfinished.tar.gz	de7ee9209791e38c0836a3e6285da85104751f61aeec4adf631e3111edf4c0b3	b444fa35718d9fb2c67b05f402ed74e825504e9235c4f6b8834b4eaedc7699f4	10
+001A is not accepted by this run. The reviewer decides.

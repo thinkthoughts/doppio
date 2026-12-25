@@ -101,9 +101,9 @@ Rehearsals on the developer host, with the real binary, a real small Lean export
 | Interrupted, then resumed | evidence of both attempts sealed; A4 `RESUMED` |
 | Killed, then resumed with `--fresh` | the leftover process is named first; then built from nothing |
 | Hang-up signal | the run goes on |
-| The time window ends during `check.sh` | test in progress at this commit |
+| The time window ends during `check.sh` | `NOT_RUN`, evidence sealed, exit 3 |
 | Retrieval, also of a damaged archive | checked; the damaged one is reported as wrong |
 
-The real setup stage and the start of upstream's own `check.sh`: test in progress at this commit.
+**With upstream's real files:** the setup stage ran in full (downloads, binutils build, scratch clone, small-file check). Upstream's own `check.sh` was interrupted during its build after 461 compiled files and went on after `--resume` to 553. Only the size limits of the preflight were lowered for this, in a test copy, because the developer host is small.
 
 **Unmeasured until the real run:** the full build, the byte-layer check and the forms test at 100 cases, with their times and memory on this host.

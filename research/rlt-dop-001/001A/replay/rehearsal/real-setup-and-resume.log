@@ -1,0 +1,44 @@
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705, 2 threads, 7 GiB memory available, 29 GiB disk free
+settings: overcommit_memory 0, build threads 2, con-leche workers 8
+preflight: ok
+2026-12-25T01:52:14Z attempt 1, 37800 s left of the window
+sealed: replay-01-setup.tar.gz	60dd64180548c0771f3f052687aa77891c1d7db57bd8786aeadef795d56f3838	be2b38489daa6f94c8dd9207c9162fb4f953b5c170859170fc99b3262ff11c9f	7
+2026-12-25T01:53:56Z check.sh try 1: workers 8 from nothing
+2026-12-25T01:57:05Z signal received
+2026-12-25T01:57:05Z end of attempt 1: interrupted
+sealed: replay-02-interrupted.tar.gz	299c0e6d48e0373e2ccf66b1d85ec307a0fb54c0567717ddc7f37d741fc68e4f	0725951946c6f6264160ebc24b336bc19d3727b24d3ccd7521bbe68581749f81	9
+
+A4                     NOT_RUN
+A5                     NOT_RUN
+A6d                    NOT_RUN
+A6f                    NOT_RUN
+A4-doppio-self-check   NOT_RUN
+UPSTREAM               NOT_RUN
+sealed archives (name, archive SHA-256, manifest SHA-256, files):
+replay-01-setup.tar.gz	60dd64180548c0771f3f052687aa77891c1d7db57bd8786aeadef795d56f3838	be2b38489daa6f94c8dd9207c9162fb4f953b5c170859170fc99b3262ff11c9f	7
+replay-02-interrupted.tar.gz	299c0e6d48e0373e2ccf66b1d85ec307a0fb54c0567717ddc7f37d741fc68e4f	0725951946c6f6264160ebc24b336bc19d3727b24d3ccd7521bbe68581749f81	9
+001A is not accepted by this run. The reviewer decides.
+
+===== --resume
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5705, 2 threads, 7 GiB memory available, 23 GiB disk free
+settings: overcommit_memory 0, build threads 2, con-leche workers 8
+preflight: ok
+2026-12-25T02:01:44Z attempt 2, 37230 s left of the window
+sealed: replay-03-setup.tar.gz	b43963e40c37374de3b1b54e275dc006325814593050b5e2252034b6b53daeb0	4815ab578242b3849962c4855d4465cb7621709d0aae4911f312e723fd20c66d	14
+2026-12-25T02:01:44Z check.sh try 1: workers 8 --incremental
+2026-12-25T02:03:04Z signal received
+2026-12-25T02:03:04Z end of attempt 2: interrupted
+sealed: replay-04-interrupted.tar.gz	4ed6124e563f4748d39cf07b2dff0d6de39fe47f147c1b4a70a36270e76fb18d	ab5fc252ba04d923dfae89bcafcd9c690e5a688d043b05c8a1f20209ba8d9455	16
+
+A4                     NOT_RUN
+A5                     NOT_RUN
+A6d                    NOT_RUN
+A6f                    NOT_RUN
+A4-doppio-self-check   NOT_RUN
+UPSTREAM               NOT_RUN
+sealed archives (name, archive SHA-256, manifest SHA-256, files):
+replay-01-setup.tar.gz	60dd64180548c0771f3f052687aa77891c1d7db57bd8786aeadef795d56f3838	be2b38489daa6f94c8dd9207c9162fb4f953b5c170859170fc99b3262ff11c9f	7
+replay-02-interrupted.tar.gz	299c0e6d48e0373e2ccf66b1d85ec307a0fb54c0567717ddc7f37d741fc68e4f	0725951946c6f6264160ebc24b336bc19d3727b24d3ccd7521bbe68581749f81	9
+replay-03-setup.tar.gz	b43963e40c37374de3b1b54e275dc006325814593050b5e2252034b6b53daeb0	4815ab578242b3849962c4855d4465cb7621709d0aae4911f312e723fd20c66d	14
+replay-04-interrupted.tar.gz	4ed6124e563f4748d39cf07b2dff0d6de39fe47f147c1b4a70a36270e76fb18d	ab5fc252ba04d923dfae89bcafcd9c690e5a688d043b05c8a1f20209ba8d9455	16
+001A is not accepted by this run. The reviewer decides.
