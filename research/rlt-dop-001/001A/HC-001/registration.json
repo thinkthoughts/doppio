@@ -1,0 +1,664 @@
+{
+ "id": "RLT-DOP-001A-HC-001",
+ "registered": "2026-12-24",
+ "pins": {
+  "doppio_commit": "519cff12133ef034313107a7b46c8822be52f905",
+  "checker_tree": "27886e15384ba58273aaa5070ca623d67ffa9cf2",
+  "binary": "ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa",
+  "con_leche_commit": "e3f386afa3429c9cae6e8f1280710eb23a120683",
+  "con_leche_executable": "0ff311dafa24cf878936db13522187dbd97c9bad90a9649bcc91badf4a30d61e",
+  "kraken_commit": "f354d1e3462ad3c6d4c8a66fa336ea7d6ed831e0",
+  "lean": "4.37.0",
+  "lean_commit": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+  "lean_archive": "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43",
+  "binutils": "2.41",
+  "binutils_archive": "ae9a5789e23459e59606e6714723f2d3ffc31c03174191ef0d015bdf06007450",
+  "arena_archive": "9eed60df0425cd93b7b672c507441d21734119e40ea448f524046a93ad7354d2",
+  "corpus_json": "bc99fe44a2af56c687575a181ef5f603d6d13f1cbb2c979a044c01a30a0e5e29",
+  "replay_script": "c18ddec04280ae0395d94abb76dadee224044827b947cb8a238510c95b6be548",
+  "run_py": "f907db89a534b1e14ac1fc5d3e5fdfb4f52c91d649c02984935615cc81bd2bd7",
+  "planted_py": "e4eeffa3e381086030836f72f58a770b73731e1d9bcaca1197f6d6036acbd195"
+ },
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "targets": [
+  "Doppio.sound",
+  "Doppio.safe"
+ ],
+ "rebuild_rows": [
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "limits": {
+  "doppio_seconds": 300,
+  "con_leche_seconds": 900
+ },
+ "controls": [
+  {
+   "id": "C13-1",
+   "kind": "negative",
+   "group": "DOP-F13",
+   "situation": "upstream's unmodified cmdline group, vm.mmap_rnd_bits=32, 3 runs",
+   "expect": "at least one run FAILED, every failure at --work-gib 60000 or 63000"
+  },
+  {
+   "id": "C13-2",
+   "kind": "positive",
+   "group": "DOP-F13",
+   "situation": "corrected group, vm.mmap_rnd_bits=32, 6 runs",
+   "expect": "6 of 6 PASS"
+  },
+  {
+   "id": "C13-3",
+   "kind": "positive",
+   "group": "DOP-F13",
+   "situation": "corrected group, vm.mmap_rnd_bits=28, 2 runs",
+   "expect": "2 of 2 PASS"
+  },
+  {
+   "id": "C13-4",
+   "kind": "negative",
+   "group": "DOP-F13",
+   "situation": "corrected group with address space limited to 100 GiB, so that reservations far below the band are refused",
+   "expect": "FAILED: the correction excuses no refusal outside the band"
+  },
+  {
+   "id": "C13-5",
+   "kind": "negative",
+   "group": "DOP-F13",
+   "situation": "the corrected rule, applied to a band size with status 139, 2, None, or 125 with another message",
+   "expect": "each refused: the band excuses only a success or 'cannot map memory'"
+  },
+  {
+   "id": "C13-6",
+   "kind": "positive",
+   "group": "DOP-F13",
+   "situation": "sizes 1 to 65536 classified by the old and the corrected rule",
+   "expect": "the strict success class loses only sizes from 56833 to 64000; the strict refusal class gains only 65536; the band is 56833 to 65535"
+  },
+  {
+   "id": "C13-7",
+   "kind": "positive",
+   "group": "DOP-F13",
+   "situation": "number of runs in the group",
+   "expect": "6,299, as before"
+  },
+  {
+   "id": "C15-1",
+   "kind": "negative",
+   "group": "DOP-F15",
+   "situation": "the rule before correction at 65536, where two regions fill the whole address space",
+   "expect": "any status is accepted: the strict branch cannot be reached"
+  },
+  {
+   "id": "C15-2",
+   "kind": "negative",
+   "group": "DOP-F15",
+   "situation": "the corrected rule at 65536 with status 0",
+   "expect": "refused"
+  },
+  {
+   "id": "C14-1",
+   "kind": "negative",
+   "group": "DOP-F14",
+   "situation": "independent scan of the original planted.py",
+   "expect": "exactly one module is shared by parallel cases and built by none beforehand: Cases.BadUsed"
+  },
+  {
+   "id": "C14-2",
+   "kind": "positive",
+   "group": "DOP-F14",
+   "situation": "the same scan of the corrected file, using the list it prints",
+   "expect": "none left"
+  },
+  {
+   "id": "C14-3",
+   "kind": "positive",
+   "group": "DOP-F14",
+   "situation": "corrected planted.py as an ordinary user, 3 runs",
+   "expect": "119 of 119 each time"
+  },
+  {
+   "id": "C14-4",
+   "kind": "positive",
+   "group": "DOP-F14",
+   "situation": "time of Cases/BadUsed.olean against the first parallel case",
+   "expect": "older"
+  },
+  {
+   "id": "C14-5",
+   "kind": "negative",
+   "group": "DOP-F14",
+   "situation": "corrected planted.py against a check.sh that always accepts",
+   "expect": "exit 1, with WRONG cases"
+  },
+  {
+   "id": "B1",
+   "kind": "positive",
+   "group": "build",
+   "situation": "five rebuilds of the pinned source",
+   "expect": {
+    "BUILD": "PASS",
+    "IDENTITY": "PASS"
+   }
+  },
+  {
+   "id": "B2",
+   "kind": "negative",
+   "group": "build",
+   "situation": "a source file changed, with its manifest renewed; it assembles and links",
+   "expect": {
+    "BUILD": "PASS",
+    "IDENTITY": "FAIL"
+   }
+  },
+  {
+   "id": "B3",
+   "kind": "negative",
+   "group": "build",
+   "situation": "a source file with an unknown instruction",
+   "expect": {
+    "BUILD": "FAIL",
+    "IDENTITY": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "B4",
+   "kind": "negative",
+   "group": "build",
+   "situation": "the assembler is missing",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "B5",
+   "kind": "negative",
+   "group": "build",
+   "situation": "one of the five rebuild rows is absent",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "B6",
+   "kind": "negative",
+   "group": "build",
+   "situation": "rebuilds are right and the executable under test has one byte flipped",
+   "expect": {
+    "BUILD": "PASS",
+    "IDENTITY": "FAIL",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P1",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "no replay evidence; the digest in the theorem's source text is right",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P2",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "a genuine rehearsal archive of replay.sh",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P3",
+   "kind": "positive",
+   "group": "proof",
+   "situation": "a synthetic archive in the form of a complete replay (test fixture, never stored as evidence)",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "PASS"
+   }
+  },
+  {
+   "id": "P4",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with another archive digest than the one given",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P5",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with one file changed and the manifest left",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P6",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with A4 RESUMED",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P7",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with A4 DEVIATION",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P8",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with a fourth axiom in the export",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P9",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with Doppio.sound absent from the export",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P10",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 with gate A4 PASS and no CHECKED line in the log",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P11",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 whose statement names another digest",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "FAIL"
+   }
+  },
+  {
+   "id": "P12",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 beside a tested executable with one byte flipped",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "FAIL",
+    "IDENTITY": "FAIL"
+   }
+  },
+  {
+   "id": "P13",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 made by another replay script than the registered one",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P14",
+   "kind": "negative",
+   "group": "proof",
+   "situation": "P3 where A4 is NOT_RUN and Doppio accepts its own proof",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G2",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "a stand-in Doppio accepts what con-leche rejects",
+   "expect": {
+    "class": "SOUNDNESS_ALARM",
+    "AGREEMENT": "FAIL"
+   }
+  },
+  {
+   "id": "G3",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "a stand-in Doppio accepts what con-leche declines",
+   "expect": {
+    "class": "SOUNDNESS_ALARM",
+    "AGREEMENT": "FAIL"
+   }
+  },
+  {
+   "id": "G4",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "a stand-in Doppio rejects what con-leche accepts",
+   "expect": {
+    "class": "DISAGREE_REJECT",
+    "AGREEMENT": "FAIL"
+   }
+  },
+  {
+   "id": "G5",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the checker dies of a signal",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G6",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the checker runs out of time",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G7",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the real Doppio under a 4 GiB address-space limit (status 125)",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G8",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the checker's file is absent",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G9",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "exit 0 with no verdict line",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G10",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "both checkers die of the same signal",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G11",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "both decline, unregistered",
+   "expect": {
+    "class": "BOTH_DECLINE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G12",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "Doppio declines what con-leche accepts, unregistered",
+   "expect": {
+    "class": "COVERAGE_GAP",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G16",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the input is not the registered file",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G17",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the reference is not the registered executable",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G19",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "con-leche's count of declarations differs from our own reading of the file",
+   "expect": {
+    "class": "HARNESS_FAILURE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G13",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "one corpus row is missing",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G14",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "one corpus row appears twice",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G15",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "a row outside the corpus is present",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G18",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "no row at all",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "G20",
+   "kind": "negative",
+   "group": "agreement",
+   "situation": "the stored class of an alarm row is edited to AGREE_ACCEPT and the manifest renewed",
+   "expect": {
+    "AGREEMENT": "FAIL"
+   }
+  },
+  {
+   "id": "G1",
+   "kind": "positive",
+   "group": "agreement",
+   "situation": "the whole registered corpus, real executables, sealed inputs",
+   "expect": {
+    "AGREEMENT": "PASS"
+   }
+  },
+  {
+   "id": "E1",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "one evidence file changed after sealing",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "E2",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "one evidence file removed after sealing",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "E3",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "a file added after sealing",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "E4-build",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "only build evidence is present",
+   "expect": {
+    "BUILD": "PASS",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "E4-proof",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "only proof evidence is present",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "E4-agreement",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "only agreement evidence is present",
+   "expect": {
+    "BUILD": "INCONCLUSIVE",
+    "IDENTITY": "INCONCLUSIVE",
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE",
+    "AGREEMENT": "PASS"
+   }
+  },
+  {
+   "id": "E5",
+   "kind": "positive",
+   "group": "evidence",
+   "situation": "all five established (with the P3 fixture)",
+   "expect": {
+    "BUILD": "PASS",
+    "IDENTITY": "PASS",
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "PASS",
+    "AGREEMENT": "PASS",
+    "exit": 0
+   }
+  },
+  {
+   "id": "E6",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "all but the proof established",
+   "expect": {
+    "exit": 3
+   }
+  },
+  {
+   "id": "E7",
+   "kind": "negative",
+   "group": "evidence",
+   "situation": "the harness is told of another corpus file than the registered one",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "M1",
+   "kind": "negative",
+   "group": "measurement",
+   "situation": "the measurement file is absent",
+   "expect": "no category changes"
+  },
+  {
+   "id": "M2",
+   "kind": "negative",
+   "group": "measurement",
+   "situation": "measurements present and no agreement rows",
+   "expect": {
+    "AGREEMENT": "INCONCLUSIVE"
+   }
+  }
+ ]
+}
