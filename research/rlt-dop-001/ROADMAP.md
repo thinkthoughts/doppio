@@ -74,3 +74,18 @@ Each stage starts only after the previous one is accepted.
 - Four results stay separate: binary identity, execution behaviour, declaration acceptance, mathematical soundness. Statement-to-source correspondence is a fifth, and no kernel supplies it.
 - AI-written descriptions, upstream's and ours, are claims until checked.
 - A possibly security-sensitive finding goes privately to the maintainers first and appears here only as "withheld, reported".
+
+## Progress record
+
+Added after registration. The text above is as registered at `e56b228b`; [REVIEW-ADDENDUM-001.md](REVIEW-ADDENDUM-001.md) governs where they differ.
+
+| Date | Stage | State |
+|---|---|---|
+| 2026-12-24 | Phase 0 | Reviewed, with five conditions |
+| 2026-12-24 | 001A1 small host | Done by the developer, `0e8c21d1` |
+| 2026-12-24 | 001A2 VPS replay | Reported complete, with two deviations. [Reconciliation](001A/reconciliation/RECONCILIATION.md) is open until the archives are received. |
+| 2026-12-24 | 001A3 larger host | [Plan](001A/replay/REPLAY-PLAN.md) ready for a decision; nothing provisioned |
+| | 001A acceptance | **Open:** A4 and A6f required and outstanding, A6c a deviation |
+| | 001B–001F | Not started |
+
+New findings: [DOP-F13 and DOP-F14](001A/reconciliation/FINDINGS.md). Proposed RLT-RV requirements: [three](001A/reconciliation/RLT-RV-PROPOSALS.md).

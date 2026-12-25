@@ -21,3 +21,21 @@
 | A7 Mathlib | open allowed | **Not run**: needs an export and more memory | |
 
 Later stages: 001B–001F have not started.
+
+## Update after the VPS replay, 2026-12-24
+
+**001A is still NOT ACCEPTED.** The table above is the developer's record at `0e8c21d1` and stays as written. This section adds the VPS as the reviewer reports it. The archives have not been received here; see [RECONCILIATION.md](reconciliation/RECONCILIATION.md).
+
+| Gate | VPS, as reported | Status now |
+|---|---|---|
+| A1, A2, A6a, A6b | results absent from the message | Awaiting the archive |
+| A3 second host | results absent from the message | **Outstanding** until the rebuild matrix is read |
+| A4 | | **Outstanding**: larger host |
+| A5 | | **Outstanding**: larger host |
+| A6c | `ENOMEM` confirmed | **Deviation**, cause open: DOP-F13 |
+| A6d | not mentioned | Reduced run on the developer host only |
+| A6e | 118 of 119, then 119 of 119 | **Passed on rerun**, first result kept; cause suspected: DOP-F14 |
+| A6f | | **Outstanding**: larger host |
+| A7 | | **Not run** |
+
+No result is RLT-RV-admitted.

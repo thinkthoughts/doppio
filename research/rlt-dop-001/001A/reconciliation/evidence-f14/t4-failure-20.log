@@ -1,0 +1,7 @@
+✖ [12/15] Building Cases.BadUsed (274ms)
+trace: .> LEAN_PATH=TOP/.lake/build/lib/lean /home/claude/tools/lean/bin/lean TOP/Cases/BadUsed.lean -o TOP/.lake/build/lib/lean/Cases/BadUsed.olean -i TOP/.lake/build/lib/lean/Cases/BadUsed.ilean -c TOP/.lake/build/ir/Cases/BadUsed.c --setup TOP/.lake/build/ir/Cases/BadUsed.setup.json --json
+error: no such file or directory (error code: 2)
+  file: TOP/.lake/build/lib/lean/Cases/BadUsed.olean
+Some required targets logged failures:
+- Cases.BadUsed
+error: build failed

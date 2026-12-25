@@ -1,6 +1,6 @@
 # Full soundness replay, 001A3
 
-**State:** prepared. Nothing is provisioned, and the full run has not been tried. It would settle A4, A5 and A6f.
+**State:** final for review, 2026-12-24. Nothing is provisioned, and the full run has not been tried. It would settle A4, A5 and A6f.
 
 ## Recommended host
 
@@ -31,6 +31,25 @@
 The scaled figures assume cost grows with lines of source. The current binary's tree differs in content, so treat them as planning values.
 
 **Threads and money:** build work dominates and is roughly constant in core-hours, so 32 threads costs about the same per build and finishes sooner. Sixteen is recommended because the later steps are mostly single-threaded.
+
+## Cost
+
+Prices were read on 2026-12-24 from price-comparison sites. Confirm them with the provider before ordering.
+
+| Option | Host | Price per hour | 7 hours | 12-hour window |
+|---|---|---:|---:|---:|
+| **A. AWS r7a.4xlarge** | 16 vCPU, 128 GiB, disk extra | $1.2172 | $8.52 | $14.61 |
+| **B. Hetzner CCX53** | 32 vCPU, 128 GB, 600 GB disk included | €0.8550 | €5.99 | €10.26 |
+
+- Sources: [cloudpricer.io](https://www.cloudpricer.io/compute/aws/r7a.4xlarge) for A (cheapest region), [eucloudcost.com](https://www.eucloudcost.com/providers/hetzner/) for B. Tax is left out.
+- A also needs a 250 GB volume. For a 12-hour window we expect under $1; this figure is our estimate.
+- **Suggested ceiling: $40 or €40**, enough for one full repeat. Upstream warns that a con-leche run may hang, so set the ceiling as a hard stop.
+- **B is the recommended choice:** more threads, disk included, and a lower price. Its 128 GB is about 119 GiB, which meets the script's 88 GiB check. A uses the processor family of upstream's Mathlib figure, which matters for speed comparisons in 001D and little here.
+- A host left running is the main cost risk: B is listed at €533.49 a month. Delete the host once the evidence archive is copied and its digest checked.
+
+## Lessons from the VPS
+
+The VPS is reported to have refused an allocation (DOP-F13). `replay.sh` therefore runs Doppio on a small file right after cloning, before the hours of building. If the host refuses the default reservation, it stops there.
 
 ## Pins
 
@@ -73,4 +92,4 @@ Doppio accepting its own proof is corroboration only. con-leche is a related eng
 2. Run `replay.sh --work DIR --preflight` on the host.
 3. Decide whether to keep the 11 GB export. 001C would need it again; its digest is recorded either way.
 
-**Tested so far:** the script's syntax, and its inventory and sealed-run steps on small exports.
+**Tested so far:** the script's syntax, its early allocation check, and its inventory and sealed-run steps on small exports.

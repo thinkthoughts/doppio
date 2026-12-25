@@ -41,6 +41,10 @@ export PATH=$work/lean/bin:$PATH
 ( cd "$work/lean/bin" && sha256sum lean lake leanexport leanchecker ) > "$ev/lean-tools.sha256"
 src=$work/doppio; git clone -q --no-checkout "$repo" "$src" && git -C "$src" checkout -q --detach $DOPPIO || stop "no scratch clone"
 
+# before hours of building: does this host grant Doppio its default reservation (about 42 GiB of address space)?
+python3 -B "$here/replay/replay_check.py" doppio "$src/checker/bin/doppio" "$here/inputs/rlt_target.ndjson" "$ev/allocation-check.json" 120 rlt_target \
+  > "$ev/allocation-check.log" 2>&1 || stop "Doppio did not accept the small file here, see $ev/allocation-check.log (DOP-F13)"
+
 # memory and disk, every 10 seconds, until the end
 ( while sleep 10; do echo "$(date +%s) $(awk '/MemAvailable/ {print $2}' /proc/meminfo) $(df -Pk "$work" | awk 'NR == 2 {print $4}')"; done ) > "$ev/usage.txt" & mon=$!
 trap 'kill $mon 2> /dev/null' EXIT
