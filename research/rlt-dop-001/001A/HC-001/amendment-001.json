@@ -1,0 +1,9 @@
+{
+ "id": "RLT-DOP-001A-HC-001-AMENDMENT-001",
+ "registered": "2026-12-24",
+ "controls": [
+  {"id": "P15", "kind": "negative", "group": "proof", "situation": "P3 where Lean's kernel rejects the export (A5 DEVIATION) while A4 says PASS", "expect": {"PROOF": "FAIL", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P16", "kind": "positive", "group": "proof", "situation": "P3 with A5 NOT_RUN: allowed to stay open by the registered criteria, and named in the reasons", "expect": {"PROOF": "PASS", "CORRESPONDENCE": "PASS"}},
+  {"id": "B7", "kind": "negative", "group": "build", "situation": "the committed binary in the source has another digest, and all else is right", "expect": {"BUILD": "PASS", "IDENTITY": "FAIL"}}
+ ]
+}
