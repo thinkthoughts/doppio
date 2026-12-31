@@ -1,0 +1,15 @@
+R0 | four-file synthetic archive, no raw records beside it | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R1 | A5 gate PASS, but the log says the Lean kernel exited 1 | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted FAIL
+R2 | A5 gate PASS, log holds no step 8 | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R3 | attempt 1: A5 DEVIATION, A4 DEVIATION; attempt 2: A4 PASS, A5 NOT_RUN | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): NOT_RUN']} | wanted FAIL or INCONCLUSIVE
+R4 | UPSTREAM PASS only from attempt 1; A4 PASS in attempt 2 (snapshot before the end) | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R5 | inventory read another export than check.sh checked | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R6 | Doppio's self-check and A6f DEVIATION | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE, named
+R7 | A5 status unknown word | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): GARBAGE']} | wanted INCONCLUSIVE
+R8 | environment lacks the mode/rehearsal line | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R9 | inventory lists missing targets and prelude | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R10 | one file listed twice in the manifest, once with a wrong digest | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R11 | form feed in a gate text starts a second row | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted FAIL
+R12 | replay harness commit unknown (all zeros) | {'exit': 0, 'PROOF': 'PASS', 'CORR': 'PASS', 'why': ['A5 (leanchecker on the export): PASS']} | wanted INCONCLUSIVE
+R13 | inventory is a JSON list | {'crash': "AttributeError: 'list' object has no attribute 'get'"} | wanted INCONCLUSIVE, no crash
+R14 | resumed after check: log in attempt 1, A4 in attempt 2 (legitimate, build from nothing) | {'exit': 3, 'PROOF': 'INCONCLUSIVE', 'CORR': 'INCONCLUSIVE', 'why': ["gate A4 says PASS and check.sh's log does not end with CHECKED from nothing"]} | wanted PASS (control)

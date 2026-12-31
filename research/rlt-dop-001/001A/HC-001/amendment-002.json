@@ -1,0 +1,35 @@
+{
+ "id": "RLT-DOP-001A-HC-001-AMENDMENT-002",
+ "status": "PROPOSED",
+ "drafted": "2026-12-31",
+ "candidate_reviewed": "4c580b2c95d3cc021dc0ce5002bd9489f12949d9",
+ "new_pins": {
+  "replay_commit": "the full research commit approved for the replay; set by the reviewer before the replay starts",
+  "replay_trees": "Git tree ids of 001A/replay, 001A/harness and 001A/inputs at that commit"
+ },
+ "supersedes": [{"control": "P16", "was": {"PROOF": "PASS", "CORRESPONDENCE": "PASS"}, "becomes": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}, "needs": "reviewer decision 2"}],
+ "fixture": "P3, P5-P16, E1, E4-proof and E5 use a complete synthetic archive in the layout of replay.sh. Its marker SYNTHETIC is allowed only through a function argument of the self-test, and through no command-line option.",
+ "controls": [
+  {"id": "P17", "probe": "R0", "kind": "negative", "group": "proof", "situation": "an archive with the four files that candidate 4c580b2c reads, and nothing else", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P18", "probe": "R1", "kind": "negative", "group": "proof", "situation": "gates.tsv says A5 PASS; check.sh's log says the Lean kernel on the export exited 1", "expect": {"PROOF": "FAIL", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P19", "probe": "R2", "kind": "negative", "group": "proof", "situation": "gates.tsv says A5 PASS; the log holds no step 8", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P20", "probe": "R3", "kind": "negative", "group": "proof", "situation": "A4 and A5 DEVIATION in attempt 1; A4 PASS and A5 NOT_RUN in attempt 2", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P21", "probe": "R4", "kind": "negative", "group": "proof", "situation": "A4 PASS in attempt 2; UPSTREAM PASS only from attempt 1", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P22", "probe": "R5", "kind": "negative", "group": "proof", "situation": "the inventory's export digest differs from the one check.sh printed", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P23", "probe": "R6", "kind": "negative", "group": "proof", "situation": "A6f and Doppio's own run on the export are DEVIATION", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P24", "probe": "R7", "kind": "negative", "group": "proof", "situation": "a gate status outside the registered words", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P25", "probe": "R8", "kind": "negative", "group": "proof", "situation": "environment.txt lacks the line with mode and rehearsal", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P26", "probe": "R9", "kind": "negative", "group": "proof", "situation": "the inventory itself lists missing targets or missing prelude names", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P27", "probe": "R10", "kind": "negative", "group": "proof", "situation": "the manifest lists one file twice with two digests", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P28", "probe": "R11", "kind": "negative", "group": "proof", "situation": "A4 DEVIATION whose text holds a form feed followed by a second, passing row", "expect": {"PROOF": "FAIL", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P29", "probe": "R12", "kind": "negative", "group": "proof", "situation": "the harness commit in environment.txt is another than the approved one", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P30", "probe": "R13", "kind": "negative", "group": "proof", "situation": "export-inventory.json is valid JSON of another shape", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P31", "probe": "R14", "kind": "positive", "group": "proof", "situation": "complete archive: check.sh finished from nothing in attempt 1, the inventory in attempt 2 after a plain resume, same harness commit", "expect": {"PROOF": "PASS", "CORRESPONDENCE": "PASS"}},
+  {"id": "P32", "probe": null, "kind": "negative", "group": "proof", "situation": "the seal row from the host names another archive digest, manifest digest or file count", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P33", "probe": null, "kind": "negative", "group": "proof", "situation": "a complete stage archive whose name does not end in -final.tar.gz", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "P34", "probe": null, "kind": "negative", "group": "proof", "situation": "the self-test's own complete synthetic archive, given on the command line", "expect": {"PROOF": "INCONCLUSIVE", "CORRESPONDENCE": "INCONCLUSIVE"}},
+  {"id": "C13-8", "probe": null, "kind": "positive", "group": "DOP-F13", "situation": "test_corrections.py without --bits, or with a setting other than 28 and 32, as an ordinary user", "expect": "C13-1, C13-2, C13-3 and C13-7 NOT_RUN; no deviation; exit 3"},
+  {"id": "C15-3", "probe": null, "kind": "negative", "group": "DOP-F15", "situation": "four planted faults at 65536 (verdict 0, 1, 3; another message) against upstream's cmdline group", "expect": "upstream's group PASSES each one"},
+  {"id": "C15-4", "probe": null, "kind": "positive", "group": "DOP-F15", "situation": "the same four against the corrected group, and the pinned binary beside them", "expect": "each planted fault FAILED; the pinned binary PASS"}
+ ]
+}

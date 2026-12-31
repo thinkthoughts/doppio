@@ -1,0 +1,6 @@
+Exploratory, 2026-12-31. Developer host: 2 threads, 7.8 GiB RAM, no swap. No gate result.
+Command: bash checker/bytes-layer.sh --check, fresh clone at 519cff12, Lean 4.37.0 (archive 7b808df6...5a43).
+Run 1, LEAN_NUM_THREADS=2: Lean killed for memory (exit 137) in ConLecheX86Text.PinData_7dff9c53 after 382 s. Other work ran beside it.
+Run 2, LEAN_NUM_THREADS=1: the same module killed after 386 s, alone but for light work. Last sample of its resident memory: 6,137,612 KiB (5.9 GiB), still growing.
+Lake counted 136 jobs for this part; the module was among the last. The memory it needs in full is unknown: more than 5.9 GiB.
+Import closures (lines of .lean files, counted from the import lines): A6f 215 modules, 63,770 lines; A6d (Doppio.Bytes.Walk) 31 modules, 6,644 lines; A4 10,838 modules, 2,238,379 lines.
