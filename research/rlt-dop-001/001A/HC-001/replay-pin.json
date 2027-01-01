@@ -1,0 +1,5 @@
+{
+ "note": "Set by the reviewer before a genuine replay starts. While approved_commit is null, no archive can pass provenance (amendment 002).",
+ "approved_commit": null,
+ "trees": {"replay": "771c117bf58551ee96b5da2daf1746df342ff0d4", "harness": "674cee33244a0e1b486a5888ab8c51715d14b6ed", "inputs": "bbb045f185b5754740ea9c5bc1b5239d5e7c90ef"}
+}

@@ -1,0 +1,3 @@
+Good.classical : Def.About 78476681071848874466114667210462809500375559996403289281919878465652573436922 ∧
+  ∀ (p : Prop), p ∨ ¬p
+'Good.classical' depends on axioms: [propext, Classical.choice, Quot.sound]

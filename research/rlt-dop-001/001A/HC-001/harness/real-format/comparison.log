@@ -1,0 +1,9 @@
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check pool: 0.003s wall, 2 workers, 111 records, busy 0.006s (88.7%); tail 0.000s after the last start, 2 busy then, 0.000s worker-time in it (38.6%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: stats: phases: parse 0.0s (index 0.0s), check 0.0s
+con-leche: stats: check pool: 0.035s wall, 2 workers, 284 records, busy 0.069s (96.5%); tail 0.002s after the last start, 2 busy then, 0.001s worker-time in it (47.0%)
+con-leche: stats: peak RSS 0.03 GiB
+con-leche: accepted 283 declarations, 2 axioms justified by the solution /tmp/plo/headline.ndjson (110 declarations accepted) (--verified)
+con-leche: theorem Good.sound justified by the solution
+con-leche: theorem Good.classical justified by the solution

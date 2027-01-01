@@ -1,0 +1,25 @@
+check: 1 binary: checker/bin/doppio has the sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+check: 2 build: lake build Good, from compiled files that were here: 0 s, 8 jobs; no warning of a sorry; Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+check: 2 build: con-leche is https://github.com/leanprover/con-leche at e3f386afa3429c9cae6e8f1280710eb23a120683
+check: 3 statement: Good.sound : Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+check: 3 statement: as Lean reads it:
+    Good.sound : Def.About 78476681071848874466114667210462809500375559996403289281919878465652573436922
+check: 3 statement: the files of this repository that it is read with, for you to read:
+    Def
+check: 3 statement: beside them 0 files of data, which hand on constants and nothing else, and files of con-leche
+check: 3 statement: axioms: none
+check: 3 statement: the additional theorem Good.classical : Def.About 0xad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa ∧ ∀ p : Prop, p ∨ ¬p
+check: 3 statement: as Lean reads it:
+    Good.classical : Def.About 78476681071848874466114667210462809500375559996403289281919878465652573436922 ∧
+      ∀ (p : Prop), p ∨ ¬p
+check: 3 statement: the files that it is read with and the main statement is not, for you to read:
+    
+check: 3 statement: axioms: Classical.choice Quot.sound propext
+check: 4 export: Good.sound, Good.classical and everything they rest on: 110 declarations, 182374 bytes, sha256 5e21fe900eb0e0dfecbdceaaef49b85fbf53dc203840c03585fd0bd7b61684e6, 1 s; axioms: Classical.choice Quot.sound propext
+check: 5 con-leche: started; this script sets it no time limit. No answer for very long, or an abort: run again with --incremental --jobs=1
+check: 5 con-leche: 'con-leche: accepted 110 declarations (--verified)', exit 0, 0 s
+check: 6 comparison: the theorem of the export has the statement of step 3, over the same definitions (both theorems), 0 s
+check: 7 doppio: checker/bin/doppio <export> --work-gib 14: 'verdict 0', exit 0, 0 s, one thread
+check: 8 Lean kernel on the export: exit 0, 0 s
+check: 4 s in all; the logs and the export are in /tmp/plo
+CHECKED: Good.sound, and the additional theorem Good.classical (built from compiled files that were here; axioms Classical.choice Quot.sound propext; its export accepted by con-leche and by Doppio)

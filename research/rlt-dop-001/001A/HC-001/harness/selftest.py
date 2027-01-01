@@ -4,14 +4,15 @@
 The controls of registration.json in the groups build, proof, agreement, evidence and measurement. EV is a sealed, complete run of dopv.py.
 Each control changes a copy of the evidence, or makes real runs under changed conditions, and compares the results with the registered ones.
 One JSON line per control in <out>/selftest.jsonl. Exit 0: all as registered. 1: one is not."""
-import argparse, copy, gzip, io, json, os, re, shutil, subprocess, sys, tarfile
+import argparse, copy, json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dopv
+import dopv, fixture, ingest, proof_controls
 from dopv import PINS, REG, sha
 ap = argparse.ArgumentParser()
 for x in ("evidence", "src", "tools", "doppio", "con-leche", "rehearsal", "out"): ap.add_argument("--" + x, required=True)
 ap.add_argument("--root", action="append", default=[]); a = ap.parse_args(); roots = dict(x.split("=", 1) for x in a.root); os.mkdir(a.out); O = os.path.abspath(a.out)
 SPEC = {c["id"]: c for c in REG["controls"] + json.load(open(dopv.TOP + "/amendment-001.json"))["controls"] if not c["group"].startswith("DOP-")}; done, bad = set(), 0
+for x, e in json.load(open(dopv.TOP + "/amendment-002/controls.json"))["supersedes"].items(): SPEC[x] = {**SPEC[x], "expect": e}
 out = open(O + "/selftest.jsonl", "x"); ROWS = {r["id"]: r for r in dopv.corpus()[1]}; k = 0
 
 
@@ -68,26 +69,18 @@ keep("B7", dopv.assess(ev_copy(other_file)))
 one = ROWS["frozen:P07"]; r = dopv.one("doppio", flipped, dopv.locate(one, roots), 60)      # a real run of the changed file: its digest is what counts
 keep("B6", dopv.assess(ev_copy(rows_changed(flip_exe))), f"a real run of the changed file gave {r['native']} under digest {r.get('exe_sha256', '')[:12]}; that digest was put into all rows")
 
-# ---- proof: a synthetic archive in the form that the registered replay.sh writes. It is made here, used here and is no evidence.
-def replay(gates=None, inv=None, log=None, script=PINS["replay_script"], digest=PINS["binary"], tamper=False):
-    g = {"A4": "PASS", "A5": "PASS", "A6f": "PASS", "A6d": "PASS", "UPSTREAM": "PASS", **(gates or {})}
-    text = f"check: 2 build: x\ncheck: 3 statement: Doppio.sound : {dopv.STATEMENT}{digest}\ncheck: 3 statement: as Lean reads it:\nCHECKED: Doppio.sound, and the additional theorem Doppio.safe (built from nothing; axioms Classical.choice Quot.sound propext; SYNTHETIC)\n"
-    f = {"gates.tsv": "".join(f"{x}\t{s}\tSYNTHETIC\tattempt 1\n" for x, s in g.items()), "attempt-1/environment.txt": f"SYNTHETIC\nscript {script}\nmode start fresh=0 rehearsal=no\n",
-         "attempt-1/export-inventory.json": json.dumps({"axioms": REG["axioms"], "targets_found": REG["targets"], **(inv or {})}), "attempt-1/check-1.log": text if log is None else log}
-    man = "".join(f"{sha(v.encode())}  ./{n}\n" for n, v in f.items())
-    if tamper: f["attempt-1/export-inventory.json"] += " "
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as t:
-        for n, v in {**f, "MANIFEST.sha256": man}.items():
-            i = tarfile.TarInfo("evidence/" + n); i.size = len(v.encode()); t.addfile(i, io.BytesIO(v.encode()))
-    global k; k += 1; p = f"{O}/synthetic-{k}.tar.gz"; open(p, "xb").write(buf.getvalue()); return p, sha(buf.getvalue())
-full = ev_copy(); A = lambda ev, r: dopv.assess(ev, *r)
-keep("P1", dopv.assess(full)); keep("P2", A(full, (a.rehearsal, sha(open(a.rehearsal, "rb").read()))), "the archive of a rehearsal by the registered replay.sh")
-keep("P3", A(full, replay())); keep("P4", A(full, (replay()[0], "0" * 64))); keep("P5", A(full, replay(tamper=True)))
-keep("P6", A(full, replay({"A4": "RESUMED"}))); keep("P7", A(full, replay({"A4": "DEVIATION"}))); keep("P8", A(full, replay(inv={"axioms": REG["axioms"] + ["sorryAx"]})))
-keep("P9", A(full, replay(inv={"targets_found": ["Doppio.safe"]}))); keep("P10", A(full, replay(log="check: 2 build: started\n"))); keep("P11", A(full, replay(digest=FLIPPED)))
-keep("P12", A(ev_copy(rows_changed(flip_exe)), replay())); keep("P13", A(full, replay(script="0" * 64))); keep("P15", A(full, replay({"A5": "DEVIATION"}))); keep("P16", A(full, replay({"A5": "NOT_RUN"})))
-keep("P14", A(full, replay({"A4": "NOT_RUN", "A4-doppio-self-check": "PASS"})))
+# ---- proof: the complete synthetic fixture of amendment 002 (fixture.py). It is made here, used here and is no evidence.
+def replay(change=None):
+    global k; f = fixture.Fixture(REG); change and change(f); k += 1; return f.write(f"{O}/synthetic-{k}.tar.gz")
+full = ev_copy(); A = lambda ev, kw: dopv.assess(ev, **kw); D = "attempt-1/"; gate = lambda g, s: replay(lambda f: f.set_gate(g, s)); inv = lambda **x: replay(lambda f: f.files.update({D + "export-inventory.json": fixture.inventory(REG, **x)}))
+def tamper(f): f.after = lambda d: d.update({D + "export-inventory.json": d[D + "export-inventory.json"] + b" "})
+raw = open(a.rehearsal, "rb").read(); import tarfile; man = tarfile.open(a.rehearsal).extractfile("evidence/MANIFEST.sha256").read()
+keep("P1", dopv.assess(full)); keep("P2", dopv.assess(full, a.rehearsal, f"replay-06-final.tar.gz\t{sha(raw)}\t{sha(man)}\t{man.decode().count(chr(10))}\n", "developer host"), "the archive of a rehearsal by the registered replay.sh, judged in the mode of the command line")
+keep("P3", A(full, replay())); keep("P4", A(full, replay(lambda f: f.seal.update(archive="0" * 64)))); keep("P5", A(full, replay(tamper)))
+keep("P6", A(full, gate("A4", "RESUMED"))); keep("P7", A(full, gate("A4", "DEVIATION"))); keep("P8", A(full, inv(axioms=REG["axioms"] + ["sorryAx"]))); keep("P9", A(full, inv(targets_found=["Doppio.safe"])))
+keep("P10", A(full, replay(lambda f: f.sub(D + "check-1.log", ingest.CHECKED + "\n", "")))); keep("P11", A(full, replay(lambda f: f.files.update({D + "check-1.log": fixture.log(REG, FLIPPED)}))))
+keep("P12", A(ev_copy(rows_changed(flip_exe)), replay())); keep("P13", A(full, replay(lambda f: f.files.update({D + "environment.txt": fixture.environment(REG, script="0" * 64)}))))
+keep("P14", A(full, gate("A4", "NOT_RUN"))); keep("P15", A(full, gate("A5", "DEVIATION"))); keep("P16", A(full, gate("A5", "NOT_RUN")), "expected as decided in amendment 002")
 
 # ---- agreement: stand-in programs really run, sealed. The stand-in's digest is then replaced by the registered one, to see how a
 #      registered executable that behaved like this would be judged. The status, the output and all else are as observed.
@@ -122,11 +115,13 @@ keep("G20", dopv.assess(ev_copy(rows_changed(edited)))); keep("G1", dopv.assess(
 
 # ---- the evidence as a whole
 def touch(d): open(d + "/build.json", "a").write(" ")
-keep("E1", dopv.assess(ev_copy(touch, reseal=False), *replay())); keep("E2", dopv.assess(ev_copy(lambda d: os.remove(d + "/agreement-meta.json"), reseal=False)))
+keep("E1", dopv.assess(ev_copy(touch, reseal=False), **replay())); keep("E2", dopv.assess(ev_copy(lambda d: os.remove(d + "/agreement-meta.json"), reseal=False)))
 keep("E3", dopv.assess(ev_copy(lambda d: open(d + "/PASS", "w").write("PASS"), reseal=False)))
 keep("E4-build", dopv.assess(ev_copy(only=("build.json", "build-logs")))); keep("E4-proof", A(ev_copy(only=("measurements.json",)), replay()))
 keep("E4-agreement", dopv.assess(ev_copy(only=("agreement.jsonl", "agreement-meta.json")))); keep("E5", A(full, replay())); keep("E6", dopv.assess(full))
 other = O + "/other-corpus.json"; open(other, "x").write(json.dumps({"rows": [ROWS[good]]})); keep("E7", dopv.assess(full, corpus_file=other))
 x, y = (dopv.assess(d) for d in (full, ev_copy(lambda d: os.remove(d + "/measurements.json")))); keep("M1", {"unchanged": x["categories"] == y["categories"] and x["exit"] == y["exit"]})
 keep("M2", dopv.assess(ev_copy(only=("measurements.json",))))
-missing = set(SPEC) - done; print(f"selftest: {len(done) - bad} of {len(SPEC)} controls as registered" + (f"; without a test: {sorted(missing)}" if missing else "")); sys.exit(1 if bad or missing else 0)
+os.mkdir(O + "/proof"); good, rows, _ = proof_controls.run(full, O + "/proof"); bad += not good; shutil.copy(O + "/proof/controls.jsonl", O + "/proof-controls.jsonl")
+print(f"amendment 002: {sum(r['ok'] for r in rows)} of {len(rows)} runs as registered")
+missing = set(SPEC) - done; print(f"selftest: {len(done) - bad} of {len(SPEC)} controls as registered; amendment 002: {sum(r['ok'] for r in rows)} of {len(rows)} runs" + (f"; without a test: {sorted(missing)}" if missing else "")); sys.exit(1 if bad or missing else 0)

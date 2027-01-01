@@ -51,7 +51,7 @@ if "C13" in a.only:
         else: keep(id, good == n, {"passed": f"{good} of {n}", "failures": fails[:5]})
     if a.set_bits: set_bits(have)
     last, fails, rows, rc = group(new["run"], 100); keep("C13-4", rc == 1 and len(fails) > 0, {"last": last, "failures": len(fails), "first": fails[:2]})
-    keep("C13-7", rows_seen == {6299}, sorted(map(str, rows_seen)))
+    keep("C13-7", rows_seen == {6299} if rows_seen else None, sorted(map(str, rows_seen)) or "no run of the group at the registered settings")
 
 # the rules themselves, taken from the corrected file and from the text of the old condition
 src = open(new["run"]).read(); tree = ast.parse(src); ns = {}

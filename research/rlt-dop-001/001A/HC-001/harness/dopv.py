@@ -5,15 +5,18 @@
   dopv.py run     --doppio F --con-leche F --root NAME=DIR... --out EV     both checkers on every registered input, from sealed copies
   dopv.py measure --doppio F --con-leche F --root NAME=DIR... --out EV     time and memory, in no category
   dopv.py seal    --evidence EV                                write EV/MANIFEST.sha256
-  dopv.py assess  --evidence EV [--replay-archive F --replay-sha SHA] [--json F]
+  dopv.py assess  --evidence EV [--replay-archive F --replay-seal ROWFILE --replay-operator "NAME, HOST"] [--json F]
 
-assess reads only raw facts: digests, statuses, limits, output lines. It never reads a stored verdict.
+assess reads raw facts: digests, statuses, limits, output lines. A stored gate of a replay can stop a PASS and never carries one (ingest.py).
+ROWFILE holds the one row of seals.tsv as the host printed it. The operator is declared by a person and recorded; no program can check it.
 Exit of assess: 0 all five PASS; 1 at least one FAIL; 3 otherwise. Of the other commands: 0 done, 2 not done. "Done" says nothing about results.
 Python 3.10+, Linux x86-64, no root."""
-import argparse, collections, hashlib, json, os, re, shutil, subprocess, sys, tarfile, tempfile, time
+import argparse, collections, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); TOP = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(TOP, "..", "harness"))
 import rlt_run
+sys.path.insert(0, HERE)
+import ingest
 
 
 def parsed(data, _read=rlt_run.roster):
@@ -240,58 +243,11 @@ def j_identity(build, b, ev):
     return (P, []) if ran else (I, ["no record of the executable that was tested"])
 
 
-def read_archive(path, want):
-    """{name: bytes} of a sealed archive, or a reason (str)."""
-    try:
-        raw = open(path, "rb").read()
-    except OSError as x:
-        return f"cannot read the archive ({type(x).__name__})"
-    if not want or sha(raw) != want: return "the archive has another digest than the one given"
-    files = {}
-    try:
-        with tarfile.open(path, "r:gz") as t:
-            for m in t:
-                n = m.name.removeprefix("./")
-                if n.startswith("/") or ".." in n.split("/") or not (m.isfile() or m.isdir()) or n in files: return f"unexpected entry {n}"
-                if m.isfile(): files[n] = t.extractfile(m).read()
-        want = {("evidence/" + n.removeprefix("./")): h for h, n in (x.split("  ", 1) for x in files["evidence/MANIFEST.sha256"].decode().splitlines())}
-    except (tarfile.TarError, KeyError, ValueError, OSError, EOFError) as x:
-        return f"the archive cannot be read as evidence ({type(x).__name__})"
-    if set(want) != set(files) - {"evidence/MANIFEST.sha256"}: return "the archive's files and its manifest differ"
-    if any(sha(files[n]) != h for n, h in want.items()): return "a file of the archive differs from its manifest"
-    return {n.removeprefix("evidence/"): b for n, b in files.items()}
-
-
-def j_proof(archive, digest):
-    """((result, reasons), the checked statement or None)."""
-    if not archive: return (I, ["no replay evidence: gates A4 and A5 are outstanding"]), None
-    a = read_archive(archive, digest)
-    if isinstance(a, str): return (I, [a]), None
-    text = lambda n: a.get(n, b"").decode("utf-8", "replace")
-    last = {}
-    for line in text("gates.tsv").splitlines():
-        g, s, _, at = (line.split("\t") + [""] * 4)[:4]; last[g] = (s, at.removeprefix("attempt "))
-    s, at = last.get("A4", ("NOT_RUN", ""))
-    if "REHEARSAL" in "".join(x for x, _ in last.values()) or re.search(r"rehearsal=(?!no$)", text(f"attempt-{at}/environment.txt"), re.M): return (I, ["a rehearsal, which proves nothing about Doppio"]), None
-    if s == "DEVIATION": return (F, ["gate A4 is DEVIATION"]), None
-    if s != "PASS": return (I, [f"gate A4 is {s}"]), None
-    env = text(f"attempt-{at}/environment.txt")
-    if f"script {PINS['replay_script']}" not in env.splitlines(): return (I, ["made by another script than the registered replay.sh"]), None
-    if last.get("UPSTREAM", ("",))[0] != "PASS": return (I, ["the replay does not record an unchanged upstream clone"]), None
-    try:
-        inv = json.loads(text(f"attempt-{at}/export-inventory.json"))
-    except ValueError:
-        return (I, ["no inventory of the export"]), None
-    if inv.get("axioms") != REG["axioms"]: return (F, [f"axioms in the export: {inv.get('axioms')}"]), None
-    if absent := set(REG["targets"]) - set(inv.get("targets_found", [])): return (F, [f"absent from the export: {sorted(absent)}"]), None
-    logs = [text(n) for n in sorted(a) if re.fullmatch(rf"attempt-{at}/check-\d+\.log", n)]
-    log = logs[-1] if logs else ""; end = (log.strip().split("\n") or [""])[-1]
-    if not end.startswith("CHECKED: Doppio.sound, and the additional theorem Doppio.safe (built from nothing; axioms Classical.choice Quot.sound propext;"):
-        return (I, ["gate A4 says PASS and check.sh's log does not end with CHECKED from nothing"]), None
-    a5 = last.get("A5", ("NOT_RUN",))[0]
-    if a5 == "DEVIATION": return (F, ["gate A5 is DEVIATION: Lean's kernel did not accept the export"]), None
-    says = re.findall(r"^check: 3 statement: Doppio\.sound : (.*)$", log, re.M)
-    return (P, [f"A5 (leanchecker on the export): {a5}"]), says
+def j_proof(archive, seal, operator, pin=None, fixture=False):
+    """((result, reasons), the statements in the log or None, the record of the archive or None). See ingest.py and amendment 002."""
+    if not archive: return (I, ["no replay evidence: gates A4 and A5 are outstanding"]), None, None
+    r = ingest.read(archive, seal, operator, pin or json.load(open(TOP + "/replay-pin.json")), REG, TOP, fixture)
+    return r.pop("proof"), r.pop("says"), r
 
 
 def j_correspondence(proof, says, ev):
@@ -304,14 +260,14 @@ def j_correspondence(proof, says, ev):
     return (P, []) if ran == {d} else (F, [f"the theorem names {d}; tested: {sorted(ran)}"])
 
 
-def assess(ev, archive=None, digest=None, corpus_file=None):
-    res, table = {}, {}
+def assess(ev, archive=None, seal=None, operator=None, corpus_file=None, pin=None, fixture=False):
+    res, table, rec = {}, {}, None
     if wrong := intact(ev):
         res = {c: (I, [f"evidence folder: {wrong}"]) for c in CATEGORIES}
     else:
         res["BUILD"], b = j_build(ev)
         res["IDENTITY"] = j_identity(res["BUILD"][0], b, ev)
-        res["PROOF"], says = j_proof(archive, digest)
+        res["PROOF"], says, rec = j_proof(archive, seal, operator, pin, fixture)
         res["CORRESPONDENCE"] = j_correspondence(res["PROOF"][0], says, ev)
         *res["AGREEMENT"], table = j_agreement(ev, corpus_file)
     states = [res[c][0] for c in CATEGORIES]; rc = 1 if F in states else 0 if all(s == P for s in states) else 3
@@ -321,22 +277,24 @@ def assess(ev, archive=None, digest=None, corpus_file=None):
         k["classes"][t["class"]] = k["classes"].get(t["class"], 0) + 1
         k["as_registered"] += t["doppio"] == r["expect_doppio"] if r["expect_doppio"] is not None else (t["doppio"] in (1, 2, 3) if r["rule"] == "refuse" else t["class"] not in ("SOUNDNESS_ALARM", "HARNESS_FAILURE"))
     return {"registration": REG["id"], "categories": {c: {"result": res[c][0], "reasons": res[c][1]} for c in CATEGORIES}, "exit": rc, "rlt_rv_admitted": False, "independent_acceptance": False,
-            "arena": tally, "rows": table, "evidence_manifest": sha_file(ev + "/MANIFEST.sha256") if os.path.exists(ev + "/MANIFEST.sha256") else None, "replay_archive": digest}
+            "arena": tally, "rows": table, "evidence_manifest": sha_file(ev + "/MANIFEST.sha256") if os.path.exists(ev + "/MANIFEST.sha256") else None, "replay_archive": rec, "evidence_class": "SYNTHETIC-FIXTURE" if fixture else "REPLAY-ARCHIVE" if archive else "NO-ARCHIVE"}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("command", choices=("rebuild", "run", "measure", "seal", "assess"))
-    for x in ("src", "tools", "out", "doppio", "con-leche", "evidence", "replay-archive", "replay-sha", "json"): ap.add_argument("--" + x)
+    for x in ("src", "tools", "out", "doppio", "con-leche", "evidence", "replay-archive", "replay-seal", "replay-operator", "json"): ap.add_argument("--" + x)
     ap.add_argument("--root", action="append", default=[]); a = ap.parse_args(); roots = dict(x.split("=", 1) for x in a.root)
     if a.command == "rebuild": rebuild(a.src, a.tools, a.out)
     elif a.command == "run": run(os.path.abspath(a.doppio), os.path.abspath(a.con_leche), roots, a.out)
     elif a.command == "measure": measure(os.path.abspath(a.doppio), os.path.abspath(a.con_leche), roots, a.out)
     elif a.command == "seal": print("manifest", seal(a.evidence))
     else:
-        r = assess(a.evidence, a.replay_archive, a.replay_sha)
+        r = assess(a.evidence, a.replay_archive, open(a.replay_seal).read() if a.replay_seal else None, a.replay_operator)
         if a.json: dump(a.json, r)
         for c in CATEGORIES:
             x = r["categories"][c]; print(f"{c:15} {x['result']:13} {'; '.join(x['reasons'])[:300]}")
+        if r["replay_archive"]:
+            for k in ("integrity", "provenance"): x = r["replay_archive"][k]; print(f"  archive {k:11} {x[0]:13} {'; '.join(x[1])[:300]}")
         for k, t in sorted(r["arena"].items()): print(f"  {k:18} {t['as_registered']} of {t['inputs']} as registered  {t['classes']}")
         print(f"exit {r['exit']}"); sys.exit(r["exit"])
 

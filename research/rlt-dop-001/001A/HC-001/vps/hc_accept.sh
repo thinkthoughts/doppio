@@ -92,7 +92,10 @@ P
 $V assess --evidence "$five" --json "$ev/results-again.json" > /dev/null; cmp -s "$ev/results.json" "$ev/results-again.json" && step deterministic OK "two assessments, equal bytes" || step deterministic DEVIATION "assessments differ"
 echo "controls of the harness (about 1 minute)"
 python3 -B "$here/harness/selftest.py" --evidence "$five" --src "$plain" --tools "$bu/bin" $both $roots --rehearsal "$here/evidence/rehearsal-archive.tar.gz" --out "$work/selftest" > "$ev/selftest.txt" 2>&1; rc=$?
-cp "$work/selftest/selftest.jsonl" "$ev/" 2> /dev/null; [ $rc = 0 ] && step selftest OK "$(tail -1 "$ev/selftest.txt")" || step selftest DEVIATION "$(tail -1 "$ev/selftest.txt")"
+cp "$work"/selftest/{selftest,proof-controls}.jsonl "$ev/" 2> /dev/null; [ $rc = 0 ] && step selftest OK "$(tail -1 "$ev/selftest.txt")" || step selftest DEVIATION "$(tail -1 "$ev/selftest.txt")"
+echo "mutation test of the archive reader (about 1 minute)"
+python3 -B "$here/harness/proof_controls.py" --evidence "$five" --out "$work/mutation" --mutants > "$ev/mutation.txt" 2>&1; rc=$?; cp "$work/mutation/mutants.jsonl" "$ev/" 2> /dev/null
+[ $rc = 0 ] && step mutation OK "$(tail -1 "$ev/mutation.txt")" || step mutation DEVIATION "$(tail -1 "$ev/mutation.txt")"
 echo "controls of the corrections (about 7 minutes)"
 bash "$src/checker/start-tests/build.sh" "$work/tools" > "$ev/start-tools.log" 2>&1 || stop "the start-test tools did not build"
 bash "$here/corrections/apply.sh" "$src" "$work/corrected" > "$ev/apply.log" 2>&1 && step corrections-apply OK "both patches, digests as registered" || step corrections-apply DEVIATION "see apply.log"
