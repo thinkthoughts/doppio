@@ -1,0 +1,663 @@
+{
+ "id": "RLT-DOP-001A-HC-001-AMENDMENT-002",
+ "status": "REGISTERED",
+ "registered": "2026-12-31",
+ "approved_by": "Dan Hawkley, 2026-12-31",
+ "supersedes": {
+  "P16": {
+   "PROOF": "INCONCLUSIVE",
+   "CORRESPONDENCE": "INCONCLUSIVE"
+  }
+ },
+ "fixture": "P3, P4 to P16, E1, E4-proof and E5 use the complete fixture; their registered outcomes stay, P16 apart",
+ "replay_trees": {
+  "replay": "771c117bf58551ee96b5da2daf1746df342ff0d4",
+  "harness": "674cee33244a0e1b486a5888ab8c51715d14b6ed",
+  "inputs": "bbb045f185b5754740ea9c5bc1b5239d5e7c90ef"
+ },
+ "required_files": [
+  "attempt-1/environment.txt",
+  "attempt-1/run.log",
+  "attempt-1/usage.txt",
+  "attempt-1/allocation-check.json",
+  "attempt-1/allocation-check.log",
+  "attempt-1/lean-tools.sha256",
+  "attempt-1/binutils-build.log",
+  "attempt-1/check-1.log",
+  "attempt-1/check.exit",
+  "attempt-1/statement-as-read-1.txt",
+  "attempt-1/export-inventory.json",
+  "attempt-1/inventory.log",
+  "attempt-1/A6f-bytes-layer.log",
+  "attempt-1/A6d-forms.log",
+  "attempt-1/check-1/build.log",
+  "attempt-1/check-1/statement.log",
+  "attempt-1/check-1/theorem.log",
+  "attempt-1/check-1/statementAlso.log",
+  "attempt-1/check-1/theoremAlso.log",
+  "attempt-1/check-1/con-leche.log",
+  "attempt-1/check-1/comparison.log",
+  "attempt-1/check-1/doppio.log",
+  "attempt-1/check-1/doppio.status",
+  "attempt-1/check-1/leanchecker.log",
+  "attempt-1/check-1/export.count",
+  "gates.tsv"
+ ],
+ "controls": [
+  {
+   "id": "P17",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-FILES",
+   "situation": "the complete fixture with one required file removed",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   },
+   "cases": [
+    "attempt-1/environment.txt",
+    "attempt-1/run.log",
+    "attempt-1/usage.txt",
+    "attempt-1/allocation-check.json",
+    "attempt-1/allocation-check.log",
+    "attempt-1/lean-tools.sha256",
+    "attempt-1/binutils-build.log",
+    "attempt-1/check-1.log",
+    "attempt-1/check.exit",
+    "attempt-1/statement-as-read-1.txt",
+    "attempt-1/export-inventory.json",
+    "attempt-1/inventory.log",
+    "attempt-1/A6f-bytes-layer.log",
+    "attempt-1/A6d-forms.log",
+    "attempt-1/check-1/build.log",
+    "attempt-1/check-1/statement.log",
+    "attempt-1/check-1/theorem.log",
+    "attempt-1/check-1/statementAlso.log",
+    "attempt-1/check-1/theoremAlso.log",
+    "attempt-1/check-1/con-leche.log",
+    "attempt-1/check-1/comparison.log",
+    "attempt-1/check-1/doppio.log",
+    "attempt-1/check-1/doppio.status",
+    "attempt-1/check-1/leanchecker.log",
+    "attempt-1/check-1/export.count",
+    "gates.tsv"
+   ]
+  },
+  {
+   "id": "P18",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-KERNEL",
+   "situation": "the log's step 8 says that Lean's kernel exited 1 on the export; everything else says PASS",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P19",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-KERNEL-LINE",
+   "situation": "the log holds no step 8; everything else says PASS",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P20",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-EARLIER",
+   "situation": "A4 and A5 DEVIATION in attempt 1; attempt 2 starts from nothing and passes in full",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P21",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-UPSTREAM",
+   "situation": "two attempts; UPSTREAM PASS stands for attempt 1 only",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P22",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-EXPORT",
+   "situation": "the inventory names another export digest than step 4 of the log",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P23",
+   "kind": "negative",
+   "group": "proof",
+   "check": [
+    "K-A6F",
+    "K-SELF"
+   ],
+   "situation": "one DEVIATION beside a passing A4 and A5",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   },
+   "cases": [
+    "A6f",
+    "A4-doppio-self-check"
+   ]
+  },
+  {
+   "id": "P24",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-GATES",
+   "situation": "A6d has a status outside the registered words",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P25",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-ENV",
+   "situation": "environment.txt lacks the line with mode and rehearsal",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P26",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-MISSING",
+   "situation": "the inventory lists Doppio.safe under targets_missing",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P27",
+   "kind": "negative",
+   "group": "proof",
+   "check": "I-GRAMMAR",
+   "situation": "the manifest lists gates.tsv twice, first with another digest",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P28",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-A4-FAIL",
+   "situation": "the last A4 row is DEVIATION, and its text holds a form feed followed by the words of a passing row",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P29",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-COMMIT",
+   "situation": "the harness commit in environment.txt is another than the approved one",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P30",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-SHAPE",
+   "situation": "export-inventory.json is valid JSON of another shape: a list",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P31",
+   "kind": "positive",
+   "group": "proof",
+   "check": null,
+   "situation": "check.sh finished from nothing in attempt 1, the inventory in attempt 2 after a plain resume",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "PASS"
+   }
+  },
+  {
+   "id": "P32",
+   "kind": "negative",
+   "group": "proof",
+   "check": [
+    "I-DIGEST",
+    "I-MANIFEST",
+    "I-COUNT"
+   ],
+   "situation": "one field of the seal row differs",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   },
+   "cases": [
+    "archive digest",
+    "manifest digest",
+    "file count"
+   ]
+  },
+  {
+   "id": "P33",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-FINAL",
+   "situation": "a complete archive whose name in the seal row does not end in -final.tar.gz",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "P34",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-MARKER",
+   "situation": "the self-test's own complete fixture, judged in the mode of the command line with every pin set to match it",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "C13-8",
+   "kind": "positive",
+   "group": "DOP-F13",
+   "situation": "test_corrections.py without --bits, or with a setting other than 28 and 32, as an ordinary user",
+   "expect": "C13-1, C13-2, C13-3 and C13-7 NOT_RUN; no deviation; exit 3"
+  },
+  {
+   "id": "C15-3",
+   "kind": "negative",
+   "group": "DOP-F15",
+   "situation": "four planted faults at 65536 (verdict 0, 1, 3; another message) against upstream's cmdline group",
+   "expect": "upstream's group PASSES each one"
+  },
+  {
+   "id": "C15-4",
+   "kind": "positive",
+   "group": "DOP-F15",
+   "situation": "the same four against the corrected group, and the pinned binary beside them",
+   "expect": "each planted fault FAILED; the pinned binary PASS"
+  },
+  {
+   "id": "S01",
+   "kind": "negative",
+   "group": "proof",
+   "check": "I-ENTRY",
+   "situation": "the archive holds a symbolic link",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S02",
+   "kind": "negative",
+   "group": "proof",
+   "check": "I-LISTING",
+   "situation": "a file that the manifest does not list",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S03",
+   "kind": "negative",
+   "group": "proof",
+   "check": "I-FILE",
+   "situation": "one file changed, the manifest left, the seal row taken from the changed archive",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S04",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-REHEARSAL",
+   "situation": "the mode line names a rehearsal tree",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S05",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-SCRIPT",
+   "situation": "another digest of replay.sh",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S06",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-TREES",
+   "situation": "the approved commit holds other harness files than the pinned trees",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S07",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-OPERATOR",
+   "situation": "no operator is declared",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S08",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-MARKER",
+   "situation": "a complete archive without the marker, judged in fixture mode",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S09",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-BUILD",
+   "situation": "attempt 2 was started with fresh=1 and holds the inventory; the build is from attempt 1",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S10",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-A4",
+   "situation": "the last A4 row is RESUMED",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S11",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-A5",
+   "situation": "the last A5 row is NOT_RUN (P16)",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S12",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-A5-FAIL",
+   "situation": "the last A5 row is DEVIATION (P15)",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S13",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-EXIT",
+   "situation": "check.exit says exit 3",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S14",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-CHECKED",
+   "situation": "the last line of the log is absent",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S15",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP1",
+   "situation": "step 1 of the log: another digest of the binary",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S16",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP2",
+   "situation": "step 2 of the log: built from compiled files that were here",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S17",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP3",
+   "situation": "step 3 of the log: the axiom line of Doppio.safe is absent",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S18",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP4",
+   "situation": "step 4 of the log: the export line is absent",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S19",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP5",
+   "situation": "step 5 of the log: con-leche exited 2",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S20",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP6",
+   "situation": "step 6 of the log: the comparison found another statement",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S21",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-STEP7",
+   "situation": "step 7 of the log: Doppio exited 3",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S22",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-RAW-LEAN",
+   "situation": "theoremAlso.log names a fourth axiom",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S23",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-RAW-CONLECHE",
+   "situation": "con-leche.log accepts one declaration fewer than the export holds",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S24",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-RAW-COMPARE",
+   "situation": "comparison.log justifies Doppio.sound only",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S25",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-RAW-DOPPIO",
+   "situation": "doppio.log ends with verdict 3",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S26",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-AXIOMS",
+   "situation": "the inventory holds a fourth axiom",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S27",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-TARGETS",
+   "situation": "the inventory lacks Doppio.sound",
+   "expect": {
+    "PROOF": "FAIL",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S28",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-COUNTS",
+   "situation": "the inventory counts another number of declarations than step 4",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S29",
+   "kind": "negative",
+   "group": "proof",
+   "check": "K-SELF-EXPORT",
+   "situation": "Doppio's own sealed run read another export",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  },
+  {
+   "id": "S30",
+   "kind": "positive",
+   "group": "proof",
+   "check": null,
+   "situation": "Doppio's own run is absent and its gate NOT_RUN: corroboration only",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "PASS"
+   }
+  },
+  {
+   "id": "S31",
+   "kind": "positive",
+   "group": "proof",
+   "check": null,
+   "situation": "absent prelude names in the inventory: a note",
+   "expect": {
+    "PROOF": "PASS",
+    "CORRESPONDENCE": "PASS"
+   }
+  },
+  {
+   "id": "S32",
+   "kind": "negative",
+   "group": "proof",
+   "check": "V-COMMIT",
+   "situation": "command line, with the replay pin empty as registered: the fixture without its marker",
+   "expect": {
+    "PROOF": "INCONCLUSIVE",
+    "CORRESPONDENCE": "INCONCLUSIVE"
+   }
+  }
+ ]
+}

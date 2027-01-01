@@ -1,0 +1,11 @@
+run.py f907db89a534b1e14ac1fc5d3e5fdfb4f52c91d649c02984935615cc81bd2bd7
+pinned binary ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa
+trap, seed 1: exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+trap, seed 2: exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+trap, seed 3: exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+trap with the first condition off, seed 1: exit 1  STRICT BRANCH REACHED
+file cycle_self_def.ndjson
+pinned   --work-gib 21     exit   1  verdict 1
+pinned   --work-gib 65536  exit 125  doppio: cannot map memory (the input, or a work region this large)
+planted  --work-gib 21     exit   1  verdict 1
+planted  --work-gib 65536  exit   0  verdict 0
