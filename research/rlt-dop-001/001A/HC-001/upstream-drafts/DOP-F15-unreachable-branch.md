@@ -45,6 +45,6 @@ The band's width is the separate question of #2. Both changes fit together.
 
 **Scope.** This concerns test coverage at one size. The theorem allows `mmap` to fail, and `check.sh` is unaffected.
 
-**Evidence:** [script and results](https://github.com/thinkthoughts/doppio/tree/EVIDENCE_COMMIT/research/rlt-dop-001/001A/HC-001/review-002).
+**Evidence:** [scripts and results](https://github.com/thinkthoughts/doppio/tree/7fb459f13b6f44e9f2d1c9c1efa3c563004169d8/research/rlt-dop-001/001A/HC-001/f15-evidence).
 
 *Prepared with AI assistance (Claude) and reviewed by Dan Hawkley.*

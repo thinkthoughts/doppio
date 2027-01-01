@@ -1,0 +1,2 @@
+299 inputs {('arena', 'refuse'): 98, ('arena', 'accept'): 140, ('frozen', 'accept'): 13, ('frozen', 'refuse'): 18, ('mut', 'refuse'): 21, ('mut', 'unspecified'): 9}
+corpus.json bc99fe44a2af56c687575a181ef5f603d6d13f1cbb2c979a044c01a30a0e5e29

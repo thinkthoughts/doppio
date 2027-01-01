@@ -1,0 +1,20 @@
+{
+ "command": [
+  "nice",
+  "bash",
+  "-c",
+  "cd \"$1\" && bash checker/bytes-layer.sh --check",
+  "_",
+  "/home/dopt/n/a6f/doppio"
+ ],
+ "limit_reached": "memory",
+ "exit": 125,
+ "seconds": 351.6,
+ "peak_memory_gib": 4.02,
+ "lowest_available_gib": 4.06,
+ "limits": {
+  "mem-gib": 4.0,
+  "floor-gib": 3.0,
+  "seconds": 14400.0
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "command": [
+  "nice",
+  "env",
+  "PYTHON=/opt/p12/python3",
+  "JOBS=2",
+  "bash",
+  "-c",
+  "cd \"$1\" && bash checker/forms/test.sh \"$2\" 1 \"$3\"",
+  "_",
+  "/home/dopt/n/a6d/doppio",
+  "4",
+  "/home/dopt/n/a6d/forms"
+ ],
+ "limit_reached": null,
+ "exit": 0,
+ "seconds": 288.5,
+ "peak_memory_gib": 3.12,
+ "lowest_available_gib": 5.45,
+ "limits": {
+  "mem-gib": 12.0,
+  "floor-gib": 3.0,
+  "seconds": 14400.0
+ }
+}

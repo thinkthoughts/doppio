@@ -1,0 +1,83 @@
+bytes_layer: ./checker/bin/doppio: 4997416 bytes, sha256 ad803a392c206e5ace44983dac0fac5e2b6b59371b280e47b41e69c58fa17bfa, 6906 symbols
+bytes_layer: Data.lean: SAME
+bytes_layer: Headers.lean: SAME
+bytes_layer: Layer.lean: SAME
+bytes_layer: Routines.lean: SAME
+bytes_layer: Rows0.lean: SAME
+bytes_layer: Rows1.lean: SAME
+bytes_layer: Rows2.lean: SAME
+bytes_layer: Rows3.lean: SAME
+bytes_layer: Rows4.lean: SAME
+bytes_layer: Rows5.lean: SAME
+bytes_layer: Sha.lean: SAME
+bytes_layer: Symbols.lean: SAME
+bytes_layer: Texts.lean: SAME
+info: con-leche: materializing new dependency
+info: con-leche: fetching revision 'e3f386afa3429c9cae6e8f1280710eb23a120683' from https://github.com/leanprover/con-leche
+info: con-leche: checking out revision 'e3f386afa3429c9cae6e8f1280710eb23a120683'
+info: Kraken: materializing new dependency
+info: Kraken: fetching revision 'f354d1e3462ad3c6d4c8a66fa336ea7d6ed831e0' from https://github.com/AeneasVerif/kraken
+info: Kraken: checking out revision 'f354d1e3462ad3c6d4c8a66fa336ea7d6ed831e0'
+✔ [7/21] Built Kraken.Attribute (537ms)
+✔ [9/21] Built Kraken.ForLean (592ms)
+✔ [11/21] Built Kraken.BitVec (487ms)
+✔ [13/29] Built Kraken.ToBytes (1.1s)
+✔ [15/40] Built Kraken.Mem (860ms)
+✔ [18/42] Built Kraken.Separation (584ms)
+⚠ [20/48] Built Kraken.SeparationMem (470ms)
+warning: Kraken/SeparationMem.lean:79:74: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [22/60] Built Kraken.Stack (385ms)
+✔ [24/60] Built ConLecheStatement.KrakenWP.Infix (394ms)
+✔ [26/66] Built ConLecheStatement.Heap (659ms)
+✔ [28/74] Built Kraken.Layout (4.6s)
+✔ [30/74] Built Doppio.Bytes.Sha256 (1.1s)
+✔ [31/74] Built Kraken.Effects (598ms)
+✔ [34/74] Built Doppio.Headline.File (329ms)
+✔ [35/78] Built Kraken.OmniSemantics (843ms)
+✔ [38/80] Built Kraken.X64.Syntax (6.4s)
+✔ [40/80] Built Doppio.Bytes.Section (652ms)
+✔ [42/82] Built Doppio.Bytes.Binary.Rows0 (5.9s)
+✔ [44/84] Built Doppio.Bytes.Binary.Rows1 (5.4s)
+✔ [45/84] Built Doppio.Bytes.Decode (793ms)
+✔ [46/84] Built Doppio.Bytes.Binary.Rows2 (5.3s)
+✔ [47/84] Built Kraken.X64.LabelSet (340ms)
+✔ [49/88] Built Kraken.X64.SIMD (817ms)
+✔ [54/88] Built Doppio.Bytes.Binary.Rows3 (4.0s)
+✔ [56/92] Built Doppio.Bytes.Binary.Rows4 (5.1s)
+✔ [57/94] Built Kraken.X64.Sha256 (514ms)
+✔ [60/94] Built Doppio.Bytes.Labels (223ms)
+✔ [61/95] Built Doppio.Bytes.Binary.Rows5 (4.8s)
+✔ [67/95] Built Kraken.X64.Semantics (4.6s)
+✔ [69/99] Built Doppio.Bytes.Binary.Data (431ms)
+✔ [71/99] Built Doppio.Bytes.Binary.Symbols (5.6s)
+✔ [72/99] Built Kraken.X64.Stack (162ms)
+✔ [73/99] Built ConLecheStatement.KrakenWP.Host (257ms)
+✔ [77/99] Built AsmRead.Sha256 (428ms)
+✔ [79/99] Built AsmRead.Lines (1.2s)
+✔ [81/107] Built Kraken.X64.SysV (192ms)
+✔ [83/117] Built Kraken.SyntaxAffixed (960ms)
+✔ [85/121] Built Kraken.Parser (572ms)
+✔ [87/122] Built Kraken.X64.PrintIntel (783ms)
+✔ [90/122] Built AsmRead.Dump (269ms)
+✔ [91/122] Built Kraken.X64.Monotonicity (9.2s)
+✔ [94/130] Built Kraken.X64.PrintATT (667ms)
+✔ [97/136] Built Kraken.X64.OmniSemantics (1.6s)
+✔ [99/136] Built ConLecheStatement.Text (723ms)
+✔ [101/136] Built Doppio.Bytes.Binary.Routines (133ms)
+✔ [103/136] Built Kraken.X64.Parser.Syntax (4.0s)
+✔ [105/136] Built ConLecheX86.Check.ClosedCheck (598ms)
+✔ [107/136] Built ConLecheStatement.TwoCalls (295ms)
+✔ [108/136] Built Kraken.X64.Parser.Elab (3.0s)
+✔ [111/136] Built ConLecheX86.Check.ClosedTail (361ms)
+✔ [113/136] Built Doppio.Statement.Call (146ms)
+✔ [115/136] Built Doppio.Bytes.Walk (395ms)
+✔ [117/136] Built Kraken.X64.Parser.Delab (6.2s)
+✔ [119/136] Built Kraken.X64.Parser (682ms)
+✔ [121/136] Built AsmRead.Read (5.0s)
+✔ [123/136] Built AsmRead (418ms)
+✔ [125/136] Built Doppio.Start.Text (963ms)
+✔ [126/136] Built Doppio.Bytes.Fit (9.2s)
+✔ [129/136] Built Doppio.Bytes.Fast (4.1s)

@@ -1,0 +1,67 @@
+{"mutant": "I-DIGEST", "check": "I-DIGEST", "false_pass_on": ["P32 archive"], "killed": true, "only_own_controls": true}
+{"mutant": "I-MANIFEST", "check": "I-MANIFEST", "false_pass_on": ["P32 manifest"], "killed": true, "only_own_controls": true}
+{"mutant": "I-GRAMMAR", "check": "I-GRAMMAR", "false_pass_on": ["P27", "X01"], "killed": true, "only_own_controls": true}
+{"mutant": "I-COUNT", "check": "I-COUNT", "false_pass_on": ["P32 files"], "killed": true, "only_own_controls": true}
+{"mutant": "I-LISTING", "check": "I-LISTING", "false_pass_on": ["S02"], "killed": true, "only_own_controls": true}
+{"mutant": "I-FILE", "check": "I-FILE", "false_pass_on": ["S03"], "killed": true, "only_own_controls": true}
+{"mutant": "V-MARKER", "check": "V-MARKER", "false_pass_on": ["P34", "S08"], "killed": true, "only_own_controls": true}
+{"mutant": "V-FINAL", "check": "V-FINAL", "false_pass_on": ["P33"], "killed": true, "only_own_controls": true}
+{"mutant": "V-OPERATOR", "check": "V-OPERATOR", "false_pass_on": ["S07"], "killed": true, "only_own_controls": true}
+{"mutant": "K-GATES", "check": "K-GATES", "false_pass_on": ["P24"], "killed": true, "only_own_controls": true}
+{"mutant": "K-FILES", "check": "K-FILES", "false_pass_on": ["P17 attempt-1/environment.txt", "P17 attempt-1/run.log", "P17 attempt-1/usage.txt", "P17 attempt-1/allocation-check.json", "P17 attempt-1/allocation-check.log", "P17 attempt-1/lean-tools.sha256"], "killed": true, "only_own_controls": true}
+{"mutant": "V-REHEARSAL", "check": "V-REHEARSAL", "false_pass_on": ["S04"], "killed": true, "only_own_controls": true}
+{"mutant": "V-SCRIPT", "check": "V-SCRIPT", "false_pass_on": ["S05"], "killed": true, "only_own_controls": true}
+{"mutant": "V-COMMIT", "check": "V-COMMIT", "false_pass_on": ["P29", "S32"], "killed": true, "only_own_controls": true}
+{"mutant": "V-TREES", "check": "V-TREES", "false_pass_on": ["S06"], "killed": true, "only_own_controls": true}
+{"mutant": "K-A4-FAIL", "check": "K-A4-FAIL", "false_pass_on": ["P28"], "killed": true, "only_own_controls": true}
+{"mutant": "K-A4", "check": "K-A4", "false_pass_on": ["S10"], "killed": true, "only_own_controls": true}
+{"mutant": "K-A5-FAIL", "check": "K-A5-FAIL", "false_pass_on": ["S12"], "killed": true, "only_own_controls": true}
+{"mutant": "K-A5", "check": "K-A5", "false_pass_on": ["S11"], "killed": true, "only_own_controls": true}
+{"mutant": "K-EARLIER", "check": "K-EARLIER", "false_pass_on": ["P20"], "killed": true, "only_own_controls": true}
+{"mutant": "K-UPSTREAM", "check": "K-UPSTREAM", "false_pass_on": ["P21", "X05"], "killed": true, "only_own_controls": true}
+{"mutant": "K-A6F", "check": "K-A6F", "false_pass_on": ["P23 A6f"], "killed": true, "only_own_controls": true}
+{"mutant": "K-SELF", "check": "K-SELF", "false_pass_on": ["P23 A4-doppio-self-check"], "killed": true, "only_own_controls": true}
+{"mutant": "K-BUILD", "check": "K-BUILD", "false_pass_on": ["S09", "X06"], "killed": true, "only_own_controls": true}
+{"mutant": "K-EXIT", "check": "K-EXIT", "false_pass_on": ["S13"], "killed": true, "only_own_controls": true}
+{"mutant": "K-CHECKED", "check": "K-CHECKED", "false_pass_on": ["S14"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP1", "check": "K-STEP1", "false_pass_on": ["S15"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP2", "check": "K-STEP2", "false_pass_on": ["S16", "X07", "X08"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP3", "check": "K-STEP3", "false_pass_on": ["S17", "X18"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP4", "check": "K-STEP4", "false_pass_on": ["S18"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP5", "check": "K-STEP5", "false_pass_on": ["S19"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP6", "check": "K-STEP6", "false_pass_on": ["S20"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP7", "check": "K-STEP7", "false_pass_on": ["S21", "X11 the line stands twice"], "killed": true, "only_own_controls": true}
+{"mutant": "K-KERNEL-LINE", "check": "K-KERNEL-LINE", "false_pass_on": ["P19"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-LEAN", "check": "K-RAW-LEAN", "false_pass_on": ["S22", "X19"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-CONLECHE", "check": "K-RAW-CONLECHE", "false_pass_on": ["S23"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-COMPARE", "check": "K-RAW-COMPARE", "false_pass_on": ["S24"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-DOPPIO", "check": "K-RAW-DOPPIO", "false_pass_on": ["S25", "X09"], "killed": true, "only_own_controls": true}
+{"mutant": "K-AXIOMS", "check": "K-AXIOMS", "false_pass_on": ["S26"], "killed": true, "only_own_controls": true}
+{"mutant": "K-TARGETS", "check": "K-TARGETS", "false_pass_on": ["S27"], "killed": true, "only_own_controls": true}
+{"mutant": "K-MISSING", "check": "K-MISSING", "false_pass_on": ["P26"], "killed": true, "only_own_controls": true}
+{"mutant": "V-ENV", "check": "V-ENV", "false_pass_on": ["P25"], "killed": true, "only_own_controls": true}
+{"mutant": "K-KERNEL", "check": "K-KERNEL", "false_pass_on": ["P18"], "killed": true, "only_own_controls": true}
+{"mutant": "K-SHAPE", "check": "K-SHAPE", "false_pass_on": ["P30"], "killed": true, "only_own_controls": true}
+{"mutant": "K-EXPORT", "check": "K-EXPORT", "false_pass_on": ["P22"], "killed": true, "only_own_controls": true}
+{"mutant": "K-COUNTS", "check": "K-COUNTS", "false_pass_on": ["S28"], "killed": true, "only_own_controls": true}
+{"mutant": "K-SELF-EXPORT", "check": "K-SELF-EXPORT", "false_pass_on": ["S29", "X10"], "killed": true, "only_own_controls": true}
+{"mutant": "I-ENTRY", "check": "I-ENTRY", "false_pass_on": ["S01", "X02", "X03", "X04"], "killed": true, "only_own_controls": true}
+{"mutant": "I-GRAMMAR/part 1: ok", "check": "I-GRAMMAR", "false_pass_on": ["X01"], "killed": true, "only_own_controls": true}
+{"mutant": "I-GRAMMAR/part 2: len(names) == len(set(names))", "check": "I-GRAMMAR", "false_pass_on": ["P27"], "killed": true, "only_own_controls": true}
+{"mutant": "K-UPSTREAM/part 1: up[-1:] == [('PASS', final)]", "check": "K-UPSTREAM", "false_pass_on": ["P21"], "killed": true, "only_own_controls": true}
+{"mutant": "K-UPSTREAM/part 2: all((s == 'PASS' for (s, _) in up))", "check": "K-UPSTREAM", "false_pass_on": ["X05"], "killed": true, "only_own_controls": true}
+{"mutant": "K-BUILD/part 1: a5[1] <= a4[1]", "check": "K-BUILD", "false_pass_on": ["X06"], "killed": true, "only_own_controls": true}
+{"mutant": "K-BUILD/part 2: all((modes[n][1] == '0' for n in range(a5[1] + 1, a4[1] + 1) if n in m", "check": "K-BUILD", "false_pass_on": ["S09"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP2/part 1: one(f\"check: 2 build: lake build Doppio, from nothing: .*; no warning ", "check": "K-STEP2", "false_pass_on": ["S16"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP2/part 2: one(f\"check: 2 build: con-leche is \\\\S+ at {pins['con_leche_commit']}\"", "check": "K-STEP2", "false_pass_on": ["X07"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP2/part 3: one(f\"check: 2 build: Kraken is \\\\S+ at {pins['kraken_commit']}\")", "check": "K-STEP2", "false_pass_on": ["X08"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP3/part 1: len(said) == 2", "check": "K-STEP3", "false_pass_on": ["S17"], "killed": true, "only_own_controls": true}
+{"mutant": "K-STEP3/part 2: set().union(*said) == set(AXIOMS.split())", "check": "K-STEP3", "false_pass_on": ["X18"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-DOPPIO/part 1: text(b + 'check-1/doppio.log').rstrip('\\n').split('\\n')[-1] == 'verdic", "check": "K-RAW-DOPPIO", "false_pass_on": ["S25"], "killed": true, "only_own_controls": true}
+{"mutant": "K-RAW-DOPPIO/part 2: text(b + 'check-1/doppio.status').split(' ')[0] == '0'", "check": "K-RAW-DOPPIO", "false_pass_on": ["X09"], "killed": true, "only_own_controls": true}
+{"mutant": "K-SELF-EXPORT/part 1: j['run'].get('input_sha256') == export", "check": "K-SELF-EXPORT", "false_pass_on": ["S29"], "killed": true, "only_own_controls": true}
+{"mutant": "K-SELF-EXPORT/part 2: j['run'].get('exe_sha256') == pins['binary']", "check": "K-SELF-EXPORT", "false_pass_on": ["X10"], "killed": true, "only_own_controls": true}
+{"mutant": "I-ENTRY/part 1: m.isfile() or m.isdir()", "check": "I-ENTRY", "false_pass_on": ["S01"], "killed": true, "only_own_controls": true}
+{"mutant": "I-ENTRY/part 2: (n + '/').startswith('evidence/')", "check": "I-ENTRY", "false_pass_on": ["X04"], "killed": true, "only_own_controls": true}
+{"mutant": "I-ENTRY/part 3: '..' not in n.split('/')", "check": "I-ENTRY", "false_pass_on": ["X02"], "killed": true, "only_own_controls": true}
+{"mutant": "I-ENTRY/part 4: short not in files", "check": "I-ENTRY", "false_pass_on": ["X03"], "killed": true, "only_own_controls": true}

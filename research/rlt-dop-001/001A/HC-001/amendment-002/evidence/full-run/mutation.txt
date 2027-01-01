@@ -1,0 +1,2 @@
+proof controls: 97 of 97 runs as registered, 50 registered controls and 19 more
+mutants: 67 of 67 killed; survivors: []; stray: []

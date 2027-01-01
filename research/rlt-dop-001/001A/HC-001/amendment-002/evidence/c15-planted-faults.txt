@@ -1,0 +1,15 @@
+(pinned)     upstream   exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+(pinned)     order      exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+(pinned)     corrected  exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+M-verdict0   upstream   exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+M-verdict0   order      exit 1  start-tests: FAILED, 6299 runs, 9 failures, 8 s
+M-verdict0   corrected  exit 1  start-tests: FAILED, 6299 runs, 9 failures, 8 s
+M-verdict1   upstream   exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+M-verdict1   order      exit 1  start-tests: FAILED, 6299 runs, 11 failures, 8 s
+M-verdict1   corrected  exit 1  start-tests: FAILED, 6299 runs, 11 failures, 8 s
+M-verdict3   upstream   exit 0  start-tests: PASS, 6299 runs, 0 failures, 8 s
+M-verdict3   order      exit 1  start-tests: FAILED, 6299 runs, 12 failures, 8 s
+M-verdict3   corrected  exit 1  start-tests: FAILED, 6299 runs, 12 failures, 8 s
+M-message    upstream   exit 0  start-tests: PASS, 6299 runs, 0 failures, 9 s
+M-message    order      exit 1  start-tests: FAILED, 6299 runs, 4 failures, 9 s
+M-message    corrected  exit 1  start-tests: FAILED, 6299 runs, 4 failures, 9 s

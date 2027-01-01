@@ -1,0 +1,6 @@
+Python 3.10.20
+host: Ubuntu 24.04.5 LTS, Linux 6.18.44-fc-v5796, 2 threads, 7 GiB memory available, 51 GiB disk free (needs 14, reserve 15)
+preflight: ok
+curl: (77) error setting certificate file: /root/.ccr/ca-bundle.crt
+stop: cannot download https://ftp.gnu.org/gnu/binutils/binutils-2.41.tar.xz
+exit 2

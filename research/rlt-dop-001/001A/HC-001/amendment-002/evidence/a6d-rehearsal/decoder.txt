@@ -1,0 +1,5 @@
+decoder test: 700 instructions, 3409 bytes: 697 agree, 0 differ, 3 refused
+  refused: 1  pushq imm32 (opcode 68)
+  refused: 1  xchgq (first bytes [49, 93, 40])
+  refused: 1  xchgq (first bytes [49, 90, 49])
+PASS

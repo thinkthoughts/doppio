@@ -1,0 +1,17 @@
+2027-01-01T05:09:06Z
+harness commit 55c7925c7f23b412e80ef9fae5c4083b6be7bd5d
+reuse no
+bits given 28
+Linux 6.18.44-fc-v5796 x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+model name	: Intel(R) Xeon(R) Processor @ 2.10GHz
+2
+               total        used        free      shared  buff/cache   available
+Mem:            8023         419        7515          16         385        7604
+Swap:              0           0           0
+/dev/vda        252G   22G   52G  30% /
+Python 3.10.20
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+git version 2.43.0
+/proc/sys/vm/overcommit_memory:0
+/proc/sys/kernel/randomize_va_space:2

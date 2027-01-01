@@ -1,0 +1,12 @@
+BUILD           PASS          
+IDENTITY        PASS          
+PROOF           INCONCLUSIVE  no replay evidence: gates A4 and A5 are outstanding
+CORRESPONDENCE  INCONCLUSIVE  the soundness proof is not established; a digest in a source text is no substitute
+AGREEMENT       PASS          
+  arena/accept       140 of 140 as registered  {'AGREE_ACCEPT': 135, 'BOTH_DECLINE': 5}
+  arena/refuse       98 of 98 as registered  {'AGREE_REJECT': 95, 'BOTH_DECLINE': 3}
+  frozen/accept      13 of 13 as registered  {'AGREE_ACCEPT': 13}
+  frozen/refuse      18 of 18 as registered  {'AGREE_REJECT': 12, 'BOTH_DECLINE': 6}
+  mut/refuse         21 of 21 as registered  {'AGREE_REJECT': 21}
+  mut/unspecified    9 of 9 as registered  {'AGREE_ACCEPT': 4, 'AGREE_REJECT': 5}
+exit 3
